@@ -16,6 +16,8 @@ does not call this inspector.
 - A caller who repeats requests on purpose to do harm: the inspector of security.
 - Whether the race tests are well written: the inspector of tests, who works from this inspector's list of
   interleavings.
+- The unique index or constraint that would stop a duplicate: this inspector finds the race and names the
+  missing constraint; the inspector of migration and data answers for the constraint itself.
 
 ## Survey: what to find out about the project
 
@@ -27,15 +29,20 @@ does not call this inspector.
   updates.
 - **On a server.** How two requests on one row are handled: transactions and their isolation level,
   optimistic concurrency, unique constraints, row locks. Whether a retried request has the effect of one.
-  State kept in memory compared with the number of running instances. Background jobs that can overlap, and
-  what locks them. Queues, and duplicate or out-of-order delivery. Cache invalidation.
+  State kept in memory compared with the number of running instances; when the number cannot be learned,
+  assume more than one and put the question to the owner. Background jobs that can overlap, and
+  what locks them, and what happens when a job loses its lock while it still runs. Queues, and duplicate or
+  out-of-order delivery. Cache invalidation. Long-lived connections (sockets, streams): who owns each, what
+  state it keeps for its whole life, and what a second connection of the same person does to the first.
 - **On a client.** Double taps and double submits. Ordering of responses (does the latest request win).
   Responses that arrive after navigation. The offline queue and conflicts at synchronisation. Work that
   survives its screen. Native handles and the threads their callbacks arrive on.
 - **Retries**, timeouts and back-off conventions.
 - **How concurrency is tested:** controlled schedulers, stress runs, and the known flaky tests.
-- **History.** Past race bugs from the commit log. Each is a rule.
-- **What a machine already enforces:** guard tests against banned primitives, hang detectors.
+- **History.** Past race bugs from the commit log: search the log for the usual words and read at least the
+  ten most recent. Each class of bug found there is a rule.
+- **What a machine already enforces:** guard tests against banned primitives, hang detectors. Where the
+  project bans nothing in writing, no primitive is banned, and the survey says so.
 
 ## Yardstick
 
@@ -44,10 +51,12 @@ does not call this inspector.
 - Shared state has one stated protection.
 - Check-then-act on shared data is atomic (a transaction, a constraint, a lock), not a hope that nobody else
   came in between.
-- An action that is retried or doubled has the effect of one.
+- An action that is retried or doubled has the effect of one, and an effect that must happen is not lost: a
+  message queued in memory, or sent before the commit that it announces, is counted as a way to lose it.
 - A result of the old generation never lands on the new state.
 - Cancellation is handled in every phase of the work: still starting, running, already stopping.
-- The thread that must stay free is never blocked.
+- The thread that must stay free is never blocked: the interface thread on a client; on a server, a request
+  thread held by waiting synchronously on asynchronous work.
 - Retries are bounded and back off.
 - Correctness does not depend on timing or on a sleep.
 - The project's chosen concurrency tools are used, not hand-made primitives beside them.
@@ -81,6 +90,9 @@ Look for each class of defect:
 
 For every finding, give the interleaving as numbered steps: the order of events that produces the wrong result.
 A race without an interleaving is a suspicion, and it is reported as a remark, not as a blocking finding.
+
+Old code with a stale read or an unprotected check is known debt. It becomes a finding against the change when
+the change starts to feed it into something new: a value now stored, a message now sent, a decision now made.
 
 ## Refuses the stamp when
 
