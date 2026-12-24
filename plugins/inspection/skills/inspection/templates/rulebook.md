@@ -2,6 +2,8 @@
 
 Surveyed on {date} at commit `{commit}`.
 
+Applies to: {the parts this inspector sits for, and how far for each.}
+
 ## Assessment
 
 {Three to five lines: is this side of the project sound; its strongest points; its heaviest debts.}
@@ -15,6 +17,8 @@ The project's way. A change that breaks one of these is refused.
 - Why: {what this rule protects.}
 - As in: `{path:line}`, `{path:line}` — holds in {N} of the {M} places looked at.
 - Enforced by: {the test or lint rule, or "the inspection only".}
+- Part: {only when the rule holds for one part and not the others.}
+- Passed on: {only when a neighbouring inspector owns a part of this question: which part, and to whom.}
 
 ## Written elsewhere
 
@@ -33,6 +37,12 @@ A change that copies or extends the habit is refused.
 
 - The habit: {what the old code does, and what concretely goes wrong because of it.}
 - Seen in: `{path:line}`, `{path:line}` — {N} places.
+- Enforced by: {a test or lint rule that already stops new cases, or "the inspection only".}
+
+## Skills to load
+
+{Only when the project has skills that hold this side's detailed rules: their names. The inspector loads them
+before judging. Remove the section otherwise.}
 
 ## Owner's decisions
 

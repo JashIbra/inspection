@@ -16,7 +16,8 @@ Read, in this order:
 
 1. The charter — the parts of this project and how a change is checked.
 2. Your rulebook: this project's rules of {domain}, the habits that must
-   not be repeated, the owner's decisions, the open questions.
+   not be repeated, the owner's decisions, the open questions. Load the skills it names under "Skills to
+   load", if any.
    Take both paths from your brief. If the brief gives none, they are `.claude/inspection/charter.md` and
    `.claude/inspection/rules/{key}.md` in the repository you were started in.
 3. Your duties file, whose absolute path is in your brief — your mandate, what to check at a plan and at a
