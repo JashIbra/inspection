@@ -58,6 +58,14 @@ side of the project in three to five lines, with its strongest points and its he
 A practice counts as the project's way when it holds in the clear majority of the places where it could apply.
 The count is what separates a convention from a coincidence, so a report without counts is sent back.
 
+Where old code and recent code go different ways, the surveyor gives both counts, the whole project and the
+code of the last few months, and the recent way is taken as the project's way: it is where the team is
+going. Where the project's own documents contradict each other, the surveyor reports the contradiction and
+which document matches the code. A surveyor runs nothing that takes long or reaches outside the repository:
+durations and failures come from saved results and history, and the report says which source was used.
+A surveyor ends its report with what was unclear in its duties file; pass those lines to the user, who may
+want to improve the skill.
+
 ## 4. Check what came back
 
 A surveyor can misread code, and a wrong rule is worse than a missing one.
