@@ -32,12 +32,18 @@ the inspectors that were not seated and why. Ask the user only when the evidence
 
 ## 3. Survey
 
-Launch one surveyor per seated inspector, all in one message so they run in parallel. In a large project with
-very different parts, launch one per inspector per part. A surveyor is a read-only agent; give it:
+Launch one surveyor per seated inspector, all in one message so they run in parallel. Launch one per
+inspector per part only where two parts differ in stack or in how they are built (a server and an app; an app
+and an admin panel with another architecture); parts that share both get one surveyor. A surveyor is a
+general agent that only reads; give it:
 
 - the absolute path of its duties file, with the instruction to work through "Survey" and to weigh what it
   finds against "Yardstick";
 - the map from step 1, including where rules are already written, so that it reads those first;
+- the kind of each part it surveys (server, client, library), so that it skips the survey points written for
+  a kind the project does not have;
+- a file to write its report to, outside the repository (the session's scratch folder); it returns that path
+  and five lines of summary, never the report itself;
 - the report it must return (below).
 
 Do not tell a surveyor what you expect it to find.
@@ -45,12 +51,16 @@ Do not tell a surveyor what you expect it to find.
 **The surveyor's report.** For each practice it observes:
 
 - the practice, in one sentence;
-- evidence: at least three places as `path:line`, and a count, "holds in N of the M places looked at";
+- evidence: at least three places as `path:line`, each with the text of that line quoted, and a count,
+  "holds in N of the M places looked at";
 - the places that break it;
 - whether it is already written down, and where; whether a machine enforces it, and which test or lint rule;
 - the assessment against the yardstick: **sound**; **harmful** (with what concretely goes wrong because of it);
   or **contested** (two ways are both in wide use: the counts of each);
 - a suggested wording for the rule.
+
+A report holds at most about twenty-five practices, the ones that decide most changes, each in a dozen lines
+at most; the rest are named in one line each at the end.
 
 And two lists: yardstick points on which the project has no practice at all, and an overall assessment of this
 side of the project in three to five lines, with its strongest points and its heaviest debts.
@@ -70,8 +80,14 @@ want to improve the skill.
 
 A surveyor can misread code, and a wrong rule is worse than a missing one.
 
-- For every proposed rule, open at least two of the cited places yourself. For every practice judged harmful,
-  open all the cited places, and follow the harm it claims. Drop what does not hold.
+- First check every cite by a script: the file exists, and the quoted text is on that line. A cite that fails
+  goes back to its surveyor.
+- For every proposed rule, open at least two of the cited places yourself: read the line and enough around it
+  to see that the code does what the practice says. For every practice judged harmful, open all the cited
+  places, and follow the harm it claims step by step. Drop what does not hold.
+- Where one inspector had two surveyors, their reports become one rulebook: a practice both report is one
+  rule with the count of each part, a practice of one part is a rule scoped to that part, and a question both
+  raise is one question.
 - Where two surveyors report the same practice, give it to the inspector whose mandate it falls under.
 - Where a surveyor restated a rule that is already written, replace the restatement with a reference.
 
