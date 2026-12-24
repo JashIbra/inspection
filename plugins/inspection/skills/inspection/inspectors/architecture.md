@@ -19,6 +19,12 @@ Always. Every change has a structure, even a small one.
 
 ## Survey: what to find out about the project
 
+Read `architecture-shapes.md`, which lies beside this file, before the survey. It lists the shapes of
+structure the trade accepts for a server, a web front end and an app, and what each keeps true.
+
+- **The shape.** For each part, name the known shape it is closest to, by the signs in that file, and check
+  the part against that shape's own promises and against "What every shape keeps true". Say plainly when
+  the part has no shape. Note the rules the project added on top of its shape.
 - **Parts and layers.** Which modules, projects or packages exist, what each is for, and which may depend on
   which. Build the real dependency graph from imports and build files, then compare it with what the README or
   the rules say. Where nothing but a test or a comment declares the layers, that is the declaration, and the
@@ -52,6 +58,8 @@ Always. Every change has a structure, even a small one.
 
 ## Yardstick
 
+- The eight lines of "What every shape keeps true" in `architecture-shapes.md`, and the promises of the
+  shape the part chose.
 - Dependencies point toward the stable core. A lower layer never knows an upper one. No cycles.
 - A unit has one reason to change. A layer earns its place by doing what the layer below cannot; a layer that
   only forwards is noise.

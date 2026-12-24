@@ -32,6 +32,8 @@ app that stores nothing has no inspector of migration and data. Setup decides th
 
 In this skill, the same for every project:
 
+- `inspectors/architecture-shapes.md` — the known shapes of architecture for a server, a web front end and
+  an app, which the inspector of architecture recognises, proposes and grades by.
 - `inspectors/<key>.md` — the standing duties of each inspector: its mandate, what to find out about a project,
   the yardstick of sound practice, what to check at a plan and at a review, when it refuses the stamp.
 - `setup.md` — how the inspection is founded in a project.
