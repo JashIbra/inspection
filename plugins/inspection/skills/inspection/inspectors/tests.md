@@ -128,8 +128,8 @@ yardstick applies as it stands: a change of behaviour still comes with a test th
 - Evidence of the full run: the command and the totals, with failures that existed before the change named
   apart from those the change caused.
 
-This inspector reads; it does not run long suites. When the evidence of a full run is missing, that is the
-finding.
+This inspector runs nothing. The brief says what is known of runs on the subject; when it shows no full run
+on the subject's commit, that is the finding.
 
 ## Refuses the stamp when
 
@@ -138,4 +138,4 @@ finding.
 - a test was weakened, skipped or deleted so that the run passes;
 - a check was silenced so that the change gets through, with no decision recorded;
 - a new test depends on time, order or shared state;
-- the full suite was not run, or fails because of the change.
+- the brief shows no full run of the suite on the subject, or a run that fails because of the change.

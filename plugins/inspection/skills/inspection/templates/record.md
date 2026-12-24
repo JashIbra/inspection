@@ -3,7 +3,8 @@
 ## Sitting of {date}: review at `{commit}`
 
 - Subject: `{merge base}`..`{commit}` against `{base branch}`{, with uncommitted changes: stamps provisional}
-- Verdict: {Passed / Passed with remarks / Not passed}
+- Verdict: {Passed / Passed with remarks / Not passed}{, provisional}
+- Runs known: {what was known of builds and test runs on the subject, or "none known"}
 
 | Inspector | Verdict | Stamped at | Blocking | Remarks |
 |---|---|---|---|---|

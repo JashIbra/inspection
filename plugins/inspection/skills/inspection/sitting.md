@@ -54,6 +54,9 @@ Each brief holds:
 - the kind of sitting: plan or review;
 - the subject: the path or the full text of the plan; or the base branch, the merge base, the commit of
   `HEAD`, the command that shows the change, and whether uncommitted changes are included;
+- what is known of builds and test runs on the subject: from the commit messages, from the automatic run,
+  or from a run the chair made itself; or "none known". Inspectors run nothing, so this is their only
+  evidence of a run;
 - absolute paths to the charter, to the inspector's rulebook, to its duties file in this skill, and to
   `inspectors/code-principles.md`;
 - the form of the stamp (below).

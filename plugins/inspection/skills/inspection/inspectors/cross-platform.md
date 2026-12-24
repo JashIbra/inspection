@@ -79,8 +79,8 @@ else in it is this inspector's.
 
 ## Refuses the stamp when
 
-- a target does not build;
+- the brief shows a target that does not build;
 - the feature is missing or stubbed on a target and no decision says so;
 - a platform type or API sits in shared code against the project's seam;
 - a lifecycle event of one target loses state or work;
-- the change is specific to one target and was not run on it.
+- the change is specific to one target and the brief shows no run on it.
