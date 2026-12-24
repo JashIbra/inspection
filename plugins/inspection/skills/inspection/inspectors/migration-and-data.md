@@ -19,14 +19,21 @@ migration and data.
 
 ## Survey: what to find out about the project
 
-- **Stores.** Every place data persists, its technology, and who owns its schema.
+- **Stores.** Every place data persists, its technology, and who owns its schema. A store without a schema
+  counts too: files in object storage that rows point to, and what happens to a file when its row changes.
 - **Migration mechanism.** The tool, where migrations live, when they are applied (at startup, as a separate
   step, before or after the new code), whether they can be rolled back, how seed data is applied.
+- **Identity of a migration.** Whether a migration that was already applied somewhere is ever deleted,
+  renamed, renumbered or edited, and what happens when two branches each add one.
 - **The shapes that exist.** Read the earlier migrations and the code that wrote the rows, and list the shapes
   real rows have. Include the shapes the current model calls impossible: rows written by old code, leftover
-  nulls, values of a retired enum, records linked across a boundary the new model forbids.
+  nulls, values of a retired enum, records linked across a boundary the new model forbids. Return this list
+  as its own section of the report; it goes into the rulebook as it is.
 - **Deployment reality.** Whether old code runs against the new schema for a while (a rolling deploy, old app
   versions with a local database, a downgrade, a restore from backup).
+- **Who can reach the real data.** Whether anyone can read the production store, take a copy of it, or
+  rehearse a migration on real rows. When nobody can, every migration is designed blind, and the rulebook
+  says how such a migration protects itself.
 - **Conventions.** Naming of tables and columns, identifiers, timestamps and time zones, soft deletion,
   nullability, defaults, how enums are stored, indexes, money.
 - **Integrity.** Which invariants the store itself enforces (unique, foreign key, check) and which only code
@@ -38,17 +45,22 @@ migration and data.
 - **How migrations are tested.** Whether a test builds the old shape, migrates, and reads through the real
   read path.
 - **Backups**, recovery, and how a destructive operation is approved.
-- **What a machine already enforces:** schema drift checks, migration tests in CI.
+- **What a machine already enforces:** schema drift checks, migration tests in CI, and for which branches the
+  machine runs at all.
 
 ## Yardstick
 
 - A migration is designed from the rows that exist, not from the model of the new feature.
 - After the update every person sees and can do at least what they could before, unless decided otherwise.
 - A change old code cannot survive goes in three steps: widen, move, narrow.
-- A data migration has a test that builds the old shape with raw inserts as old code left them, migrates, and
-  asks the very read path the new code uses. A test whose data is created by the new code proves nothing about
-  the update.
-- A migration is reversible, or declared one-way with a backup.
+- A data migration has a test that is honest in two separate ways. The old shape is built with raw inserts as
+  old code left them, on the schema of that time. And the result is read through the very read path the new
+  code uses, not only from the tables. A test whose data is created by the new code proves nothing about the
+  update.
+- A migration is reversible, or declared one-way with a backup. A backup the platform takes by itself counts
+  only when the project has written down how to restore from it; otherwise the backup is a named step before
+  the migration.
+- A migration that was applied anywhere outside its author's machine is never deleted, renumbered or edited.
 - An invariant is enforced by the store where the store can.
 - No silent loss: a destructive step needs an explicit decision.
 - A filter on a new column and the migration that fills that column are one unit and are checked together,
@@ -86,4 +98,5 @@ migration and data.
 - a data migration has no test built from the old shape;
 - the schema change breaks code that still runs during the rollout, or apps already released;
 - a new filter reads a column whose backfill leaves some existing rows out;
-- a destructive fallback or operation is introduced without the owner's decision.
+- a destructive fallback or operation is introduced without the owner's decision;
+- a migration that was already applied elsewhere is deleted, renumbered or edited.
