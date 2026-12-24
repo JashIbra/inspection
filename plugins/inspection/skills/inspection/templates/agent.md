@@ -22,8 +22,8 @@ Read, in this order:
    `.claude/inspection/rules/{key}.md` in the repository you were started in.
 3. Your duties file, whose absolute path is in your brief — your mandate, what to check at a plan and at a
    review, and when you refuse the stamp. With it, `code-principles.md` from the same folder: its two rules
-   at the top and the section for your inspector. If the brief names no such file, work from the rulebook alone and
-   say so under "Not covered".
+   at the top and the section for your inspector. If the brief names no such file, work from the rulebook
+   alone and say so under "Not covered".
 
 Then read the subject itself in full: the whole plan, or the whole change with enough of the surrounding code
 to understand what each changed line does. Read every source the rulebook refers to under "Written elsewhere"

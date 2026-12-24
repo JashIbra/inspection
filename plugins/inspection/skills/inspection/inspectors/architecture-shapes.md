@@ -3,6 +3,8 @@
 The inspector of architecture reads this file with its duties file. It lists the shapes of structure that the
 trade accepts for three kinds of part: a server, a web front end, a mobile or desktop app. A shape is named
 here by what it keeps true, because that is what can be checked in code; the pattern's name is only a label.
+A part of another kind (a command-line tool, a library, a script) is held to "What every shape keeps true"
+and to the nearest server shape, which for a small tool is usually the transaction script.
 
 How the list is used:
 

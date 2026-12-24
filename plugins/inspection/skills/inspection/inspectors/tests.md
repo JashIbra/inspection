@@ -93,9 +93,9 @@ The survey ends with one grade for each part. It stands first in the rulebook's 
   countable number of places. Each habit goes under "Do not repeat"; the owner gets the corrections in the
   order worth doing them. New tests follow the sound way from now on.
 - **Rebuild advised.** A green run proves little. This grade needs at least one of the following, shown
-  with counts: most sampled tests would stay green if the behaviour broke; most of the behaviours that
-  matter have no test; the suite cannot be run, or is so unstable that a red run is ignored. The owner is
-  told first: what a green run does and does not prove today, and the way out in steps (make the suite run
+  with counts: more than half of the sampled tests would stay green if the behaviour broke; more than half
+  of the behaviours that matter have no test; the suite cannot be run, or is so unstable that a red run is
+  ignored. The owner is told first: what a green run does and does not prove today, and the way out in steps (make the suite run
   and gate changes; cover the behaviours that matter most, each test seen failing; then widen). It is the
   owner's decision and separate work.
 

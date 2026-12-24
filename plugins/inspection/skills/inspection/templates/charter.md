@@ -1,6 +1,6 @@
 # Inspection charter — {project}
 
-Surveyed on {date} at commit `{commit}`. Run the inspection's setup again when the structure of the project
+Surveyed on {date} at commit `{commit}`. Ask the owner for a new survey when the structure of the project
 changes: a new part, a new platform, a new store, a new way of running concurrent work.
 
 ## Parts

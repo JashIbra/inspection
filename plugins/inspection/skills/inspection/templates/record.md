@@ -28,7 +28,7 @@ Not seated:
 ### Debt seen nearby
 
 1. **{Inspector}** — `{path:line}` — {what is wrong; the other places; how it should become.} Note left in
-   `{commit}` / added to rule {id} of the rulebook.
+   `{commit}` / added to rule {id} of the rulebook / not placed: {why}.
 
 ### Defects seen nearby
 
@@ -37,7 +37,8 @@ Not seated:
 
 ### Dropped by the chair
 
-- **{Inspector}** — `{path:line}` — {the finding, and why it did not hold when checked.}
+- **{Inspector}** — `{path:line}` — {the finding, and why it did not hold when checked; or: overruled by the
+  owner on {date}, verdict recounted from {REFUSED} to {…}; or: stamp given on the wrong subject.}
 
 ### What each inspector checked
 

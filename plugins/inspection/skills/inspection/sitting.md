@@ -7,10 +7,9 @@ A sitting needs the project's charter, rulebooks and agents: "The founding comes
 what to do before anything else. Briefs always carry absolute paths, so an inspector reads the right files
 wherever it runs, a git worktree included.
 
-The charter, the rulebooks and the agents are often ignored by git, and then a git worktree does not have
-them. In a worktree without a charter, look in the main checkout (the first line of `git worktree list`)
-and use the files there. Briefs always carry absolute paths, so an inspector reads the right files wherever
-it runs.
+A run that another session or a schedule started has nobody to ask. Wherever a step says to ask or to tell
+the user, such a run decides by the evidence, marks every choice that was the user's to make as "proposed",
+and puts the questions in its final report.
 
 ## 1. Fix the subject
 
@@ -18,9 +17,16 @@ Every inspector must look at exactly the same thing.
 
 - **Plan.** The text of the plan: a plan file, the plan of plan mode, or, when the plan exists only as
   conversation, write it down as text first. The subject is that text.
-- **Review.** The finished change: everything on the current branch since it left the base branch named in the
-  charter. Take the commit of `HEAD` and the merge base. If there are uncommitted changes, they are part of
-  the subject and every stamp of this sitting is provisional until they are committed; say so in the report.
+- **Review.** The finished change: everything on the current branch since it left the base branch named in
+  the charter. Take the commit of `HEAD` and the merge base; the change is `git diff <merge base> <HEAD>`.
+  Uncommitted changes that belong to the change are part of the subject, and every stamp of this sitting is
+  then provisional until they are committed; say so in the verdict and in the report. An uncommitted file
+  that has nothing to do with the change is left out and named in the report. The inspection's own files
+  are never part of the subject.
+- **A review of something that is not checked out**: another branch, a range of commits, an older change.
+  The subject is that range, and the files on disk are not it. Say so in each brief and tell the
+  inspectors to read the code as it stood at the head of the range (`git show <commit>:<path>`,
+  `git grep <pattern> <commit>`). The record is named after the branch, or after the range.
 
 ## 2. Seat the inspectors
 
@@ -32,8 +38,14 @@ absent stamp is a stated decision and not a silence.
 ## 3. Brief them
 
 Launch all seated inspectors in one message, so that they run in parallel and none sees another's findings.
-Use the agent `inspector-<key>`. If that agent type is not available in this session, launch a general agent
-and put the body of `.claude/agents/inspector-<key>.md` at the top of its brief.
+
+Use the agent `inspector-<key>` when it is this project's: its definition is the file
+`.claude/agents/inspector-<key>.md` of this repository. A session can offer agents of the same name that
+belong to another project, or none yet. Then launch a general agent whose brief begins with the order to
+read that file, by its absolute path, and to work as it says, on the model and the effort the file names
+where the launcher allows it. If this session cannot launch agents at all, take each inspector's seat in
+turn yourself: read its agent file, its rulebook and its duties, write its stamp before you open the next
+one's files, and say in the report that one reader held every seat.
 
 Each brief holds:
 
@@ -96,8 +108,15 @@ data and does not say what happens to the rows that exist is refused for the omi
 
 ## 5. Check what came back
 
-- Open the place of every blocking finding and follow its "What goes wrong" yourself. If it does not hold,
-  drop it, and keep the reason in the record. Then that inspector's verdict is recounted from what remains.
+- Open the place of every blocking finding and follow its "What goes wrong" yourself. If what it says of the
+  code does not hold, drop it and keep the reason in the record; that inspector's verdict is then recounted
+  from what remains. A finding whose facts hold but whose rule you think wrong is not yours to drop: it
+  goes to the owner with both sides of the argument. When the owner overrules it, the verdict is recounted
+  in the same way, and the record shows both.
+- A stamp given on the wrong subject, another commit or another text, is not checked: seat that inspector
+  again and record the first stamp as dropped.
+- A stamp of the inspector of design that approves a subject with sibling screens and carries no table of
+  the actions goes back to that inspector for the table.
 - Where two inspectors report one defect, keep it with the one whose mandate it falls under, by the borders
   written in the charter. If an adopted rule of either makes it blocking, it blocks.
 - Pass each "For another inspector" line to that inspector if it was seated and has not reported the same.
@@ -111,32 +130,38 @@ data and does not say what happens to the rows that exist is refused for the omi
 - **Passed with remarks**: every seated inspector approved, some with remarks.
 - **Not passed**: at least one stamp is refused.
 
+A sitting with provisional stamps says "provisional" beside its verdict.
+
 ## 7. The record
 
 - **Review.** Write the record from `templates/record.md` to `.claude/inspection/records/<branch>.md`, with
   slashes in the branch name replaced by dashes. A later sitting on the same branch is added at the top of
   the same file. The record is what makes a stamp checkable later: who stamped, which commit, what was
   checked, what was found, what was dropped and why.
-- **Plan.** Add a section "Inspection" to the plan itself, with the stamps in short form: inspector, verdict,
-  and the findings. In plan mode no other file can be written, and the plan is where its reader will look.
+- **Plan.** Add a section "Inspection" to the plan itself: for each inspector its verdict and its blocking
+  findings; what the chair dropped and why; the rounds, if the plan was revised; the choices marked as
+  proposed. In plan mode no other file can be written, and the plan is where its reader will look.
 
 ## 8. Report to the user
 
-In the user's language and short. The verdict of the sitting first. Then one line per refused stamp: which
-inspector, and what breaks and for whom, in plain words. Then the count of remarks. Then each defect seen
-nearby, in one line, with the question whether to record it as a task. Then the count of debts seen nearby.
-Then where the record is. Do not paste the stamps.
+In the language the user writes in, or the language of the project's documents when the user wrote nothing,
+and short. The verdict of the sitting first. Then one line per refused stamp: which inspector, and what
+breaks and for whom, in plain words. Then the count of remarks. Then each defect seen nearby, in one line,
+with the question whether to record it as a task. Then the count of debts seen nearby. Then where the
+record is. Do not paste the stamps.
 
 ## 9. After the verdict
 
-A sitting changes nothing. What happens next:
+The sitting itself changes no code. What happens next:
 
-- **Plan.** Work the required changes into the plan and mark what changed. A revised plan goes back only to
-  the inspectors who refused it. Every entry under "Debt seen nearby" becomes an item of the plan with a
-  choice written beside it: fix it within this work, or leave it and put the note there.
+- **Plan.** Work the changes that the blocking findings require into the plan and mark what changed. The
+  revised plan goes back to the inspectors who refused it and to every inspector whose side the revision
+  touches; the other stamps are carried and marked so. At most two revisions in one run; after that the
+  plan is reported as it stands. A change that needs a choice about the product is the user's: ask, or in a
+  run with nobody to ask, write it as proposed. Every entry under "Debt seen nearby" becomes an item of the
+  plan with a choice written beside it: fix it within this work, or leave it and put the note there.
 - **Review.** Fix the blocking findings when the user asked for fixes or the project's own rules say that the
-  session fixes review findings; otherwise list them and stop. A finding you believe is wrong goes to the
-  owner with both sides of the argument; it is not dropped quietly.
+  session fixes review findings; otherwise list them and stop.
 - **Debt seen nearby.** The session that holds the review puts the inspector's note at each place, as a
   `TODO` comment in the comment form of that file. First it searches the place for a note that already says
   the same, and leaves that one as it is. All notes of one sitting go in one commit of their own, which
@@ -160,5 +185,6 @@ The rulebooks are meant to grow from real cases:
 - A real defect was found that no rule covers and that could well recur: propose a rule to the owner in one
   line, and add it when they agree.
 - An inspector could not decide by a rule: the rule is too vague. Reword it.
+- A fact in a rulebook turned out wrong: correct it, with the date, and say so in the report.
 - A point with no precedent was solved well in this change: with the owner's agreement it becomes the
   precedent, and a rule.

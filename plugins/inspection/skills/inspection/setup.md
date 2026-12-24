@@ -5,7 +5,8 @@ sound? What is sound becomes a rule. What is harmful becomes a rule against repe
 to the owner. The result is the charter, one rulebook per inspector, and the inspector agents.
 
 The rulebooks written here are applied at every later sitting, so a mistake in them repeats every time. Spend
-the care here: use the most capable model available for the survey and for the checking in step 4.
+the care here: use the most capable model available for the survey and for the checking in step 4. When the
+user asked to keep the cost down, their word wins, and the report says which model surveyed.
 
 Setup is started in one of two ways: by the user, with the skill `inspection`; or by a sitting that found no
 inspection in the project (see "The founding comes first" in `common.md`). The steps are the same. Where
@@ -34,8 +35,9 @@ Before any inspector is seated, find out and write down:
   path of each, what it is for, its stack.
 - **For each part:** whether it has a user interface, which platforms it ships to, whether it keeps data
   across releases, how it runs work concurrently.
-- **Where rules are already written:** instruction files for assistants (`CLAUDE.md`, `AGENTS.md`), project
-  skills, READMEs, documents, linter and formatter configuration, guard and architecture tests, CI.
+- **Where rules are already written:** the project's instruction files for assistants (`CLAUDE.md`,
+  `AGENTS.md`; a person's own files outside the repository are not the project's), project skills, READMEs,
+  documents, linter and formatter configuration, guard and architecture tests, CI.
 - **How a change is checked:** the base branch, and the commands that build, test and lint each part.
 - **Sibling repositories** that hold the rest of the product, if any.
 - **Other review procedures** the project already has (a review skill, a checklist, a bot), so that the
@@ -43,7 +45,9 @@ Before any inspector is seated, find out and write down:
 
 Survey the code as it is checked out and never switch branches for it. Write the branch and the commit into
 the charter; when that branch is not the base branch, say so there, because some cited code is not merged
-yet.
+yet. On such a branch, list the files changed since the merge base (`git diff --name-only <merge base>`)
+and give the list to every surveyor: that code is the change about to be judged, and it is not evidence
+for a rule.
 
 A run that another session or a schedule started has nobody to ask. Wherever a step below says to ask or to
 tell the user, such a run decides by the evidence, writes what it would have asked under "Open questions",
@@ -59,7 +63,9 @@ the inspectors that were not seated and why. Ask the user only when the evidence
 
 ## 3. Survey
 
-Launch one surveyor per seated inspector, all in one message so they run in parallel. Launch one per
+Launch one surveyor per seated inspector, all in one message so they run in parallel. If this session cannot
+launch agents, do the surveys yourself, one inspector after another, each written down before the next
+begins. Launch one per
 inspector per part only where two parts differ in stack or in how they are built (a server and an app; an app
 and an admin panel with another architecture); parts that share both get one surveyor. A surveyor is a
 general agent that only reads; give it:
@@ -78,8 +84,8 @@ Do not tell a surveyor what you expect it to find.
 **The surveyor's report.** For each practice it observes:
 
 - the practice, in one sentence;
-- evidence: at least three places as `path:line`, each with the text of that line quoted, and a count,
-  "holds in N of the M places looked at";
+- evidence: at least three places as `path:line`, each with the whole text of that line copied, not
+  shortened, and a count, "holds in N of the M places looked at". A harmful practice may rest on one place;
 - the places that break it;
 - whether it is already written down, and where; whether a machine enforces it, and which test or lint rule;
 - the assessment against the yardstick: **sound**; **harmful** (with what concretely goes wrong because of it);
@@ -89,8 +95,15 @@ Do not tell a surveyor what you expect it to find.
 A report holds at most about twenty-five practices, the ones that decide most changes, each in a dozen lines
 at most; the rest are named in one line each at the end.
 
-And two lists: yardstick points on which the project has no practice at all, and an overall assessment of this
-side of the project in three to five lines, with its strongest points and its heaviest debts.
+And three lists: yardstick points on which the project has no practice at all; wrong behaviour met while
+reading (a lost write, a crash on bad input), one line each, which the chair passes to the user in the
+final report; and an overall assessment of this side of the project in three to five lines, with its
+strongest points and its heaviest debts.
+
+Where a duties file asks for a number of places or a sample and the project has fewer, the surveyor takes
+all there are and says the total. Where it asks about something the project does not have in that form
+(migrations in a project that keeps one file, layers in a single module), the surveyor says so in one line
+and judges the nearest thing the project has.
 
 A practice counts as the project's way when it holds in the clear majority of the places where it could apply.
 The count is what separates a convention from a coincidence, so a report without counts is sent back.
@@ -125,11 +138,13 @@ A surveyor can misread code, and a wrong rule is worse than a missing one.
   second time: it is one line under "Written elsewhere". A practice that only a test enforces, or only
   comments describe, is adopted, with the test named under "Enforced by". So the count of adopted rules is
   the count of rules that were not written before.
-- **Do not repeat.** Harmful, whether widespread or found in one place that the next change could copy. The rule states what new code does instead. The existing places
+- **Do not repeat.** Harmful, whether widespread or found in one place that the next change could copy. The
+  rule states what new code does instead. The existing places
   are listed as known debt: they are not fixed in passing during unrelated work, and they are not held against
   a change that leaves them alone. A change that copies or extends the habit is refused.
 - **Owner decides.** Two ways compete; or the project departs from the yardstick and changing course would be
-  costly; or the answer needs knowledge of the product.
+  costly; or the answer needs knowledge of the product. A practice that does harm whatever the owner
+  answers goes under "Do not repeat"; one whose harm depends on the answer waits here.
 - **No precedent yet.** The project has nothing on this point. The inspector applies its general duties, and
   the first good solution becomes the precedent.
 
@@ -157,13 +172,15 @@ When every file is written, and only then, add the closing line of the charter, 
 is what tells a later call that the founding is complete.
 
 Write a rule as one sentence that can be checked against a change, then why it exists, then where the code
-shows it. Give each rule an id with its inspector's prefix: `ARCH`, `DES`, `SEC`, `XP`, `DATA`, `RACE`, `TEST`. One
+shows it. Give each rule an id with its inspector's prefix: `ARCH`, `DES`, `SEC`, `XP`, `DATA`, `RACE`,
+`TEST`. One
 series of numbers runs through "Adopted rules" and "Do not repeat" together; ids never change.
 
 In the agent template, `{model}` is `inherit` by default, so that an inspector runs on the session's model.
 `{effort_line}` is the line `effort: high` for the inspectors of security, of migration and data, and of
 races, because their defects are the costliest to miss; for the others the line is removed. Use what the user
-asks for instead when they name models or effort, and write the choice into the charter under "Models".
+asks for instead when they name models or effort, and write the choice into the charter under "Models". A
+wish to keep the cost of one run down sets the model of that run's agents, not the `{model}` of the files.
 
 Write the rulebooks and the charter in the language the project's own documents use.
 
@@ -177,7 +194,8 @@ and do not change the ignore rules; that choice is the owner's.
 ## 8. Try the rulebooks once
 
 Hold a review sitting (see `sitting.md`) on the latest change merged into the base branch: the subject is
-its merge commit against that commit's first parent, read at the merged state. In each brief ask for one
+its merge commit against that commit's first parent, read at the merged state as "A review of something
+that is not checked out" in `sitting.md` says. In each brief ask for one
 more field after the stamp, "Rulebook trouble": the rules by which the inspector could not decide, and the
 rules that fired on code it judges sound. The purpose is to
 test the rulebooks, not that change: a rule by which an inspector could not decide is too vague and gets
