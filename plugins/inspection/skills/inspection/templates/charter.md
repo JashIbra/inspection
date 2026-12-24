@@ -19,6 +19,12 @@ Not seated in this project:
 
 - {domain}: {why it does not apply.}
 
+## Borders between inspectors
+
+One question has one owner. Where two mandates meet in this project:
+
+- {the question} — {the inspector who owns it}; {the neighbouring question} — {its owner}.
+
 ## Where rules are already written
 
 - `{path}` — {what it covers.}
@@ -29,6 +35,7 @@ Not seated in this project:
 - Build: `{command}`
 - Tests: `{command}` — {what the run needs, how long it takes}
 - Lint: `{command}`
+- Automatic run: {which checks a machine runs by itself, and for which branches}
 
 ## Sibling repositories
 
@@ -37,3 +44,8 @@ Not seated in this project:
 ## Models
 
 {Which model and effort each inspector agent runs at, and why, if they differ from the session's.}
+
+## Where these files live
+
+{Whether git ignores `.claude/inspection/` and `.claude/agents/` here, so whether the files stay on this
+machine or are shared with the team. The rulebook of security names exact weak places.}
