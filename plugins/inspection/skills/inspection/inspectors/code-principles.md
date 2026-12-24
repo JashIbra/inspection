@@ -1,6 +1,8 @@
 # Principles of clean code, and who answers for each
 
 Every inspector reads this file with its duties file: the two rules at the top, then its own section.
+`examples.md`, beside this file, shows a defect or two for some of the rules. The examples illustrate a
+rule; they are not the list of what to look for.
 
 The principles are the ones the trade agrees on for code that people can keep changing. Their fullest statement
 is Robert C. Martin's book "Clean Code"; this file restates, in its own words, the part of that book an

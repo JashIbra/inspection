@@ -41,6 +41,11 @@ The duties must not grow with every lesson. First look for the line that should 
 sharpen it. A new line is added only when no existing line can carry the lesson, and the change then says
 which lines were tried.
 
+A rule stays general: a single case never becomes a rule. The case itself may become an example in
+`inspectors/examples.md`, tied to its rule and written as that file says: short, general, naming nothing of
+the project. A rule has one or two examples. A new miss that a rule already covers sharpens the rule or
+replaces a weaker example; it does not add a third.
+
 The skill's own repository is written by its maintainers: those for whom the skill's folder is a git
 checkout they commit to. Someone who only installed the skill keeps a general lesson in the project's
 charter, under "Lessons for the skill", where every inspector of that project reads it, and may offer it to
@@ -56,6 +61,10 @@ Each project keeps `.claude/inspection/misses.md`. It lists:
 The set is how a change to the duties is proved. It refers to the project's own commits, so it lives in the
 project and never in the skill's repository. No inspector is shown it, and no brief mentions it: an
 inspector who knows what is expected proves nothing.
+
+A case that became an example in the skill is weak proof from then on, because the inspector has read it.
+Prove the rule on it before the example is written, and afterwards on other cases of the same rule that
+the examples do not hold.
 
 ## 5. Prove the lesson
 

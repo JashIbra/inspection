@@ -38,6 +38,8 @@ In this skill, the same for every project:
 - `inspectors/code-principles.md` — the principles of clean code, each with the one inspector who answers
   for it, and the two rules every inspector applies: compare the new with the like, and leave the place
   cleaner than it was found.
+- `inspectors/examples.md` — one or two real defects for a rule, made general, so that the rule is easier
+  to recognise in code. Not a list of what to look for.
 - `inspectors/architecture-shapes.md` — the known shapes of architecture for a server, a web front end and
   an app, which the inspector of architecture recognises, proposes and grades by.
 - `inspectors/<key>.md` — the standing duties of each inspector: its mandate, what to find out about a
