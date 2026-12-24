@@ -104,8 +104,11 @@ A surveyor can misread code, and a wrong rule is worse than a missing one.
 ## 5. Sort into groups
 
 - **Adopted.** The project's way, and sound, or a matter of taste where consistency decides. It becomes a
-  rule. A change that breaks it is refused.
-- **Do not repeat.** Widespread, and harmful. The rule states what new code does instead. The existing places
+  rule. A change that breaks it is refused. A rule the project already states in a document is not adopted a
+  second time: it is one line under "Written elsewhere". A practice that only a test enforces, or only
+  comments describe, is adopted, with the test named under "Enforced by". So the count of adopted rules is
+  the count of rules that were not written before.
+- **Do not repeat.** Harmful, whether widespread or found in one place that the next change could copy. The rule states what new code does instead. The existing places
   are listed as known debt: they are not fixed in passing during unrelated work, and they are not held against
   a change that leaves them alone. A change that copies or extends the habit is refused.
 - **Owner decides.** Two ways compete; or the project departs from the yardstick and changing course would be
@@ -133,7 +136,8 @@ From `templates/`:
 - `.claude/agents/inspector-<key>.md` from `agent.md`, one per seated inspector.
 
 Write a rule as one sentence that can be checked against a change, then why it exists, then where the code
-shows it. Give each rule an id (`ARCH-1`, `SEC-4`); ids never change.
+shows it. Give each rule an id with its inspector's prefix: `ARCH`, `DES`, `SEC`, `XP`, `DATA`, `RACE`, `TEST`. One
+series of numbers runs through "Adopted rules" and "Do not repeat" together; ids never change.
 
 In the agent template, `{model}` is `inherit` by default, so that an inspector runs on the session's model.
 `{effort_line}` is the line `effort: high` for the inspectors of security, of migration and data, and of

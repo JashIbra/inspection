@@ -69,7 +69,8 @@ that spans them gets a sitting in each.
    told that way is a remark at most.
 2. **The project's own way wins in a matter of taste.** Where sound practice allows several ways, the one the
    project already uses is the rule. Consistency is the point of the inspection.
-3. **A harmful habit is not a precedent.** What the survey judged harmful is written under "Do not repeat":
+3. **A harmful habit is not a precedent.** What the survey judged harmful, in many places or in one, is
+   written under "Do not repeat":
    new code does the stated alternative even though old code does otherwise. Old code that the change does not
    touch is known debt and is not held against the change.
 4. **One owner per question.** Each rule and each finding belongs to exactly one inspector. Something outside
