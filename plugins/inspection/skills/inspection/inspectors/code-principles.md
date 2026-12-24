@@ -12,8 +12,9 @@ How the principles are applied:
 - **The project's rulebook wins.** Where sound projects differ (see "Left to the project" at the end), the
   rulebook says which way this project took, and a principle of this file is never raised against it.
 - **A principle is applied to what the change writes or alters.** Old code is handled by rule two.
-- **"Blocks" is a ground for refusal; everything else is a remark.** A blocking finding still needs its
-  evidence: the place, who does what, and what wrong thing happens.
+- **"Blocks" is a ground for refusal; everything else in this file is a remark**, unless the inspector's own
+  duties file refuses for it. A blocking finding still needs its evidence: the place, who does what, and
+  what wrong thing happens.
 - **At most five remarks from this file in one stamp**, the ones that will cost the most. A remark that says
   only "this could be cleaner" is not written.
 
@@ -63,15 +64,13 @@ Every inspector applies it, and it has three cases.
 
 1. **The change alters a piece of logic that has a quality problem, or adds one more copy of it.** It is
    fixed now, in a commit of its own, and until then it blocks. A third copy of a rule that already lives in
-   two places is the change's problem, not old debt.
+   two places is the change's problem, not old debt. So is wrong behaviour in old code that the change
+   newly feeds into something: a new caller of an unsafe function, a stale value now stored.
 2. **A quality problem in old code that the change leaves alone**: a duplicate, two components that do one
    job, siblings that behave differently. It does not block. The inspector names the place under "Debt seen
    nearby" and writes the text of a `TODO` note for it: what is wrong, where the other places are, and how
-   it should become. The inspector changes no file. The session that holds the review puts the note at the
-   place, after looking whether such a note is already there, in a commit of its own, so that the next
-   person who passes sees at once what to fix. At a plan, the same place becomes an item of the plan: fix it
-   within this work, or leave it with the note. Where the project's written rules forbid such comments, the
-   place is added to the rulebook's list under "Do not repeat" instead.
+   it should become, so that the next person who passes sees at once what to fix. The inspector changes no
+   file. What the chair does with the note, at a review and at a plan, is in `sitting.md`, section 9.
 3. **A defect in behaviour, in old code**: a wrong answer, a lost write, a missing check. It gets no `TODO`. It
    goes under "Defects seen nearby", and the chair reports it to the user with the question whether to record
    it as a task. It is not fixed silently inside an unrelated change.

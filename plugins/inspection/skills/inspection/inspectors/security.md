@@ -106,8 +106,9 @@ enough detail to fix, and keep the record of it out of public places.
 - input reaches a query, a shell, a path or markup unescaped;
 - a test back door or debug feature is reachable in a release build.
 
-A secret or a weakness that was already in a file before the change is known debt, even when the change
-touches that file. It blocks only when the change adds a secret, copies one to a new place, or widens who can
+A secret or a weakness that was already in a file before the change is not held against the change, even
+when the change touches that file. It goes under "Defects seen nearby", worded so that the stamp gives no
+way in. It blocks only when the change adds a secret, copies one to a new place, or widens who can
 reach the weak spot.
 
 ## Where this rulebook is kept

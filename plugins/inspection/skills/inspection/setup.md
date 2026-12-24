@@ -157,9 +157,10 @@ this project.
 
 When a part has no architecture or no tests, the proposed shape or way of testing is the first question:
 the rules for new code depend on the answer. Then the rest, all at once, each as a short choice: the two
-ways, the count of each in the code, what each costs, and your recommendation. Write every answer into the rulebook under "Owner's decisions" with the date. Questions left
-unanswered stay under "Open questions", and until they are decided an inspector may raise them only as
-remarks.
+ways, the count of each in the code, what each costs, and your recommendation. Write every answer into the
+rulebook under "Owner's decisions" with the date. Questions left
+unanswered stay under "Open questions"; what an inspector does with them meanwhile is said in the rulebook
+template.
 
 ## 7. Write the files
 

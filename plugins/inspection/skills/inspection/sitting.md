@@ -59,7 +59,7 @@ Each brief holds:
   evidence of a run;
 - absolute paths to the charter, to the inspector's rulebook, to its duties file in this skill, and to
   `inspectors/code-principles.md`;
-- the form of the stamp (below).
+- the form of the stamp with the rules under it: section 4 of this file, pasted or given by its path.
 
 Do not put your own opinion of the subject in a brief. An inspector who is handed a conclusion tends to return
 it confirmed.
@@ -94,22 +94,50 @@ Not covered:
   <what could not be checked, and why>
 ```
 
-- **REFUSED** when there is at least one blocking finding. A finding is blocking when the subject breaks an
-  adopted rule, copies or extends a habit listed under "Do not repeat", or meets a condition under "Refuses
-  the stamp when" in the duties file.
-- **Debt seen nearby** holds quality problems in old code that the subject leaves alone: a duplicate, two
-  things that do one job, siblings that behave differently. It never blocks. The inspector gives the place
-  and the text of the note, ready to be put there; it does not put it. At most five entries, the ones
-  nearest to the subject. Old code that the subject alters, or copies once more, is not debt nearby: it is a
-  blocking finding.
-- **Defects seen nearby** holds wrong behaviour found in old code while reading: a wrong answer, a lost
-  write, a missing check. It never blocks either, and it is never left as a note in the code.
-- **APPROVED WITH REMARKS** when nothing blocks but something is worth saying: an open question of the
-  rulebook, a point with no precedent yet, a suspicion that could not be shown.
-- "Not covered" is filled in honestly. A stamp that claims more than was checked is worth less than no stamp.
+**REFUSED** when there is at least one blocking finding. A finding is blocking when the subject breaks an
+adopted rule, copies or extends a habit listed under "Do not repeat", or meets a line under "Refuses the
+stamp when" in the duties file. Three borders decide the cases that are argued most:
 
-At a plan, a blocking finding is also something the plan must say and does not: a plan that touches stored
-data and does not say what happens to the rows that exist is refused for the omission.
+- A refusal line of the duties file holds even where the rulebook keeps the matter as an open question or
+  has no precedent for it: a question being open is no licence to add one more way. An open question or a
+  missing precedent that no refusal line covers is a remark.
+- An exception recorded in the rulebook covers the places that stood when it was recorded. A subject that
+  adds one more case to it extends it, and that blocks, unless the rulebook says the exception is open.
+- Old code that the subject alters, copies once more, or newly feeds into something (a new caller of an
+  unsafe function, a stale value now stored) is the subject, and is judged by these same rules.
+
+A blocking finding rests on something that can happen with the code as it stands: a person's action, a
+request, a value the code can really receive. A finding whose trigger is a case that does not exist yet (a
+third kind nobody has added, an answer the other side cannot send) is a remark. A wrong or stale comment
+never blocks.
+
+At a plan nothing is built yet. A refusal line that speaks of what was written, built or run holds there as
+what the plan must promise: a plan that touches stored data and does not say what happens to the rows that
+exist, or that changes behaviour and names no test for it, is refused for the omission.
+
+**APPROVED WITH REMARKS** when nothing blocks but something is worth saying: an open question of the
+rulebook, a point with no precedent yet, a suspicion that could not be shown.
+
+**Remarks** ask for something in this subject. A point whose answer is "nothing in this change" is left
+out, and so is a practice the rulebook already accepts. Wording of comments and documents, and leftovers
+of the edit (an unused import, a type made wider for nothing), are gathered into one remark at most. What
+only a run or a person could confirm goes under "Not covered", unless a refusal line names it.
+
+**Debt seen nearby** holds quality problems in old code that the subject leaves alone: a duplicate, two
+things that do one job, siblings that behave differently. It never blocks. Nearby means the files the
+subject touches and the siblings opened for rule one; a place reached only by a search of the whole
+repository is not nearby, and a wrong word in a comment or a document is not debt. The inspector gives the
+place and the text of the note, ready to be put there; it does not put it. At most five entries, the ones
+nearest to the subject.
+
+**Defects seen nearby** holds wrong behaviour found in old code while reading: a wrong answer, a lost
+write, a missing check. It never blocks either, and it is never left as a note in the code. Each entry goes
+to the user as a question, so only a defect whose trigger the inspector has shown in the code is listed; one
+that hangs on something not verified (what another system sends, a state nobody was seen to reach) is one
+line under "Not covered".
+
+**Not covered** is filled in honestly. A stamp that claims more than was checked is worth less than no
+stamp.
 
 ## 5. Check what came back
 
@@ -170,16 +198,19 @@ The sitting itself changes no code. What happens next:
 - **Debt seen nearby.** The session that holds the review puts the inspector's note at each place, as a
   `TODO` comment in the comment form of that file. First it searches the place for a note that already says
   the same, and leaves that one as it is. All notes of one sitting go in one commit of their own, which
-  changes nothing but comments. Where the project's written rules forbid such comments, the place is added
-  instead to the "Seen in" list of the matching habit under "Do not repeat" in the rulebook, or that habit
-  is proposed to the owner.
+  changes nothing but comments; the record names that commit. A run that may not change files lists the
+  notes in the record as not placed. Where the project's written rules forbid such comments, the place is
+  added instead to the "Seen in" list of the matching habit under "Do not repeat" in the rulebook; when no
+  habit matches, the habit is proposed to the owner.
 - **Defects seen nearby.** Nothing is changed. The user decides whether each becomes a task.
 
 **The next sitting on the same branch.** A stamp belongs to its commit. After new commits, seat again every
 inspector who refused, and every inspector whose side of the project the new commits touch; judge that from
 the change between the stamped commit and `HEAD`. For the others, carry the stamp over and mark it in the
 record: "carried from `<commit>`: nothing in its mandate changed since". When unsure whether a mandate was
-touched, seat the inspector. A commit that only adds the notes of "Debt seen nearby" touches no mandate.
+touched, seat the inspector. The stamp of security is never carried. The one exception, for every inspector:
+a commit that changes only comments, such as the notes of "Debt seen nearby", touches no mandate and ends
+no stamp.
 
 ## 10. What the sitting teaches the rulebooks
 

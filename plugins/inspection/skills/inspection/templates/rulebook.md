@@ -50,14 +50,15 @@ before judging. Remove the section otherwise.}
 
 ## Open questions
 
-Not decided yet. Until the owner decides, an inspector raises these as remarks only.
+Not decided yet. Until the owner decides, an inspector raises these as remarks, unless a refusal line of its
+duties file covers the case: an open question is no licence to add one more way.
 
 - {The two ways, the count of each in the code, and the recommendation.}
 
 ## No precedent yet
 
-Points on which the project has no practice. The general duties apply, and the first good solution becomes the
-precedent.
+Points on which the project has no practice. The general duties apply, their refusal lines included, and the
+first good solution becomes the precedent.
 
 - {The point.}
 

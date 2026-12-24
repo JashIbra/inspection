@@ -96,11 +96,14 @@ Look for each class of defect:
 A test that fails once in a while is a race until it is shown not to be: when the change or its evidence
 mentions one, look for the order of events behind it.
 
-For every finding, give the interleaving as numbered steps: the order of events that produces the wrong result.
-A race without an interleaving is a suspicion, and it is reported as a remark, not as a blocking finding.
+For a finding that claims a race, give the interleaving as numbered steps: the order of events that produces
+the wrong result. A race without an interleaving is a suspicion, and it is reported as a remark, not as a
+blocking finding. The other refusal lines below rest on their own evidence: the place where work is started
+and nothing stops it, the state and the two paths that reach it, the banned primitive.
 
-Old code with a stale read or an unprotected check is known debt. It becomes a finding against the change when
-the change starts to feed it into something new: a value now stored, a message now sent, a decision now made.
+Old code with a stale read or an unprotected check goes under "Defects seen nearby". It becomes a finding
+against the change when the change starts to feed it into something new: a value now stored, a message now
+sent, a decision now made.
 
 ## Refuses the stamp when
 

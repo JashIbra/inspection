@@ -97,6 +97,4 @@ section for this inspector.
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
 - a design source exists and the screen was built without it, or differs from it with no decision recorded;
-- a condition marked "Blocks" for this inspector in `code-principles.md` is met: a shared action behaves
-  differently from its siblings with no reason recorded, or a family that already disagrees gets one more
-  member while the question is not decided.
+- a condition marked "Blocks" for this inspector in `code-principles.md` is met.
