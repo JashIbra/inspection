@@ -143,7 +143,9 @@ with corrections" when it is still small enough to grow into the shape.
 
 ## At a review
 
-Everything from the plan list, on the code, and also:
+Everything from the plan list, on the code, and also the list below. The rules of the rulebook and rule
+one are both worked through, and the "Checked" lines of the stamp name both: the search for copies does not
+replace the check of each new dependency, and the reverse.
 
 - every new import or module dependency against the allowed graph;
 - logic placed in a layer the project keeps free of it;

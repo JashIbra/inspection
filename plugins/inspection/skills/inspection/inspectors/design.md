@@ -66,14 +66,29 @@ section for this inspector.
 - Where the state lives and how it reaches the interface.
 - The design source of each screen, named, and how the built screen will be compared with it.
 - Rendering risks: long lists, frequent updates, heavy images.
-- For every new screen: its siblings, named, and how each shared action will behave compared with them.
+- For every new screen, role or form: its siblings, named, and the table of each action from the design
+  section of `code-principles.md`, made before any code exists. The siblings' columns are filled from their
+  code. The new thing's column is filled from the plan: one line for every step of every action, saying
+  what it will do, like which sibling, or why differently. A step the plan does not answer is a blocking
+  finding, because it is exactly what otherwise comes out at the end, by hand.
 
 ## At a review
 
-- Rule one of `code-principles.md`, first: for each screen, dialog or form the change adds or alters, its
-  siblings are found and opened, and the behaviour of every shared action is set side by side, point by
-  point. Comparing the screen with its mockup and with the design system does not replace this: a mockup
-  rarely says when a button is available.
+Two comparisons come first. They answer different questions, and neither replaces the other: the design
+source says how the screen looks, the siblings say how it behaves. The "Checked" lines of the stamp name
+both: which elements were compared with the source, and which siblings were opened.
+
+- The design source, element by element: sections, order, labels, colours, text styles (size, weight, line
+  height), sizes, gaps. Each value is read from the source and from the code and the two are set side by
+  side. Looking at a picture of the screen is not this comparison.
+- Rule one of `code-principles.md`: for each screen, dialog or form the change adds or alters, its siblings
+  are found and opened, and the table of each action is filled, step by step along the action's whole
+  life, as the design section of `code-principles.md` says. An action a sibling offers and the new screen
+  lacks is found only by reading the sibling: the new code does not show what is absent. The stamp carries
+  the tables. A subject with sibling screens is not approved without them.
+
+Then, on the code the change writes:
+
 - A hard-coded colour, size, spacing or string where a token or a resource exists.
 - A copy of a shared component.
 - A state with no rendering.
@@ -84,7 +99,6 @@ section for this inspector.
 - A missing label for a screen reader.
 - A rendering defect on a path that runs often: unstable inputs, missing list keys, state read higher than it
   is used, a stream collected without regard to the lifecycle, heavy work during rendering.
-- A difference from the design source, element by element: sections, order, labels, colours, sizes, gaps.
 - Proof that the screen was looked at in every supported variant.
 - Rule two: screens of the family that already disagree with each other, and that the change leaves alone,
   go under "Debt seen nearby".

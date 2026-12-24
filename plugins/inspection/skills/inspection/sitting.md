@@ -76,6 +76,10 @@ Subject: <commit of HEAD, base and merge base, "+ uncommitted" if so; or the pla
 Verdict: APPROVED | APPROVED WITH REMARKS | REFUSED
 Checked:
   <three to six lines: what was looked at and how; which rules were applied, which places were opened>
+Siblings compared:
+  <the things of the same kind that were opened, one line each. The inspector of design gives here the
+   table of each action: rows are the steps of the action, columns the screens, each cell a few words and
+   the place in the code, or "none". "No siblings" when the subject has none>
 Blocking findings:
   1. <where: path:line, or the step of the plan>
      Rule: <id from the rulebook, or the line of the duties file>

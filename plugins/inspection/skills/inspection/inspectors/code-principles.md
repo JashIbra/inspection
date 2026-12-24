@@ -36,9 +36,18 @@ How to do it:
    that adds a third role to a product with two has siblings by definition: the first two.
 3. **Read the siblings**, all of them when there are five or fewer, otherwise at least three. Do not stop at
    their names: open each one and follow the same points as in the new thing.
-4. **Set them side by side**, point by point. The points are listed in the owner's section below.
+4. **Set them side by side**, in two passes. First, what each one offers: write down, for the new thing and
+   for every sibling, the full list of what it can do, the parts that are easy to miss included (a gesture,
+   a retry, a refresh, a way back). Something a sibling offers and the new thing lacks, or the reverse, is
+   a difference like any other, and it is the one most often missed, because nothing in the new code points
+   at what is not there. Second, everything they share is followed along its whole life, from the moment it
+   becomes available to the last thing that can happen after it, step by step, in the new thing and in each
+   sibling. Comparing the one point somebody named (a button, a check) and stopping there is how the other
+   differences of the same action get through. The owner's section below lists the steps.
 5. **For each difference, look for the reason**: in the plan, the rulebook, an owner's decision, a comment at
-   the place. A reason found: no finding. No reason: a finding.
+   the place, the design source or the specification of the new thing where it shows this very point. A
+   reason says why the things should differ. A sentence that only states the difference ("only
+   this one has it") is a description, not a reason. A reason found: no finding. No reason: a finding.
 6. **When the siblings already disagree with each other**, the change may not add one more way, and may not
    quietly pick one. The finding names each way with its places and the count. Which way is right is taken
    from the rulebook, or put to the owner as a question when the rulebook does not say.
@@ -85,11 +94,16 @@ and one logic written twice.
 **Points for rule one.** Where the rule is computed; whether the same condition, formula, mapping or check of
 input is written again elsewhere; whether the copies agree today; whether they would have to change together;
 whether the same kind of thing is built the same way as its siblings (the same kinds of classes, the same
-path).
+path). And where a behaviour lives that is not particular to one member of a family (refreshing, loading,
+the handling of a failure, a retry, signing out): in the part the members share, or inside one member. When
+it sits inside one member, the next member gets it only by copying, or does not get it at all.
 
 - Blocks: the change writes again a condition, formula, mapping or check that already exists and would have
   to change together with it; or changes one copy and leaves another behind, so that the two now disagree.
-- Survey: near-duplicates, as in the duties file, each judged by the test of a true duplicate.
+- A shared behaviour that old code keeps inside one member is debt seen nearby when the change adds a new
+  member beside it; it blocks when the change copies it into the new member.
+- Survey: near-duplicates, as in the duties file, each judged by the test of a true duplicate; and the
+  behaviours that one member of a family has and the others lack.
 
 **Names.** A name says what the thing is in the product, in the word the product already uses. Look for: two
 names that differ only by a filler word or a number while the things differ in meaning; one concept under two
@@ -154,26 +168,46 @@ enforces; a condition worth a name left inline; a setting buried deep in the cod
 
 Owns rule one for everything a person sees and can do.
 
-**Points for rule one.** For each action the new screen shares with its siblings:
+**The table of an action.** For a family of screens (screens that do the same job for different roles or
+records), every action that changes something (saves, sends, deletes, confirms) gets one table. Its
+columns are the new or altered screen and each sibling. Its rows are the steps of the action's life:
 
-- when the action is available: always, only when something changed, only when the input is valid;
-- what pressing it does when nothing changed;
-- when input is checked, and where the message appears;
-- what leaving the screen with unsaved input does;
-- whether a destructive action asks first, and in what words;
-- what is shown while the request runs, and whether the action can be pressed twice;
-- how a failure is shown, and what stays on the screen;
-- what happens after success: stay, go back, a message;
-- the order and the names of the same fields.
+1. when the action is available: always, only when something changed, only when the input is valid;
+2. the press, the press with nothing changed, and a second press;
+3. when the input is checked, and where the message appears;
+4. while the request runs: what is shown, and what can still be pressed;
+5. success: what the person is told, and where they end up (the screen stays, closes, moves on);
+6. failure: what the person is told, whether the action can be repeated, whether what was typed is kept;
+7. leaving the screen while the request runs: whether the request still finishes, and where its result
+   goes;
+8. leaving the screen with input that was not saved;
+9. the system closes the app, or the screen is rebuilt: whether what was typed is still there;
+10. for a destructive action: whether it asks first, and in what words;
+11. what stands beside the action on each screen: every other button and menu item, every gesture (pulling
+    down to refresh, a swipe, a long press), what "back" does. What one screen offers and another lacks
+    entirely is a row of its own;
+12. the order and the names of the same fields.
+
+Every cell is filled from that screen's own code: a few words on what happens there and the place, or the
+word "none". A cell is never filled from the screen's name, from memory of another cell, or from what the
+screen ought to do. A row is left out only when its step cannot happen for this action on any of the
+screens, and the table names the rows left out: a short table is how a difference gets lost. Each row
+whose cells differ is then taken through step 5 of rule one. The table goes into the stamp, under
+"Siblings compared".
+
+What the screens hold is not what they do. One role having a field that another role does not have is a
+difference of the record, and no finding. A difference between old siblings that the change leaves alone
+is not held against the change either: it goes under "Debt seen nearby".
 
 A control does what its label and its place promise. A person who learned one screen of the family must not
 be surprised by the next.
 
 - Blocks: the change adds or alters a screen on which a shared action behaves differently from its siblings,
-  and no reason is recorded; or the change adds one more member to a family whose members already disagree,
-  and the question is not decided.
-- Survey: the families of screens (screens that do the same job for different roles or records), and for
-  each family, point by point, where its members agree and where they do not. A disagreement is a habit
+  or which lacks an action its siblings offer, and no reason is recorded; or the change adds one more member
+  to a family whose members already disagree, in how an action behaves or in whether they offer it, and the
+  question is not decided.
+- Survey: the families of screens, and for each family the table of each of its actions: where its
+  members agree and where they do not. A disagreement is a habit
   under "Do not repeat" when one way is clearly the project's, and an open question otherwise.
 
 ## Inspector of tests
