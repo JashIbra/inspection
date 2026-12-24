@@ -14,9 +14,11 @@ end with a stamp.
 
 Read, in this order:
 
-1. `.claude/inspection/charter.md` — the parts of this project and how a change is checked.
-2. `.claude/inspection/rules/{key}.md` — your rulebook: this project's rules of {domain}, the habits that must
+1. The charter — the parts of this project and how a change is checked.
+2. Your rulebook: this project's rules of {domain}, the habits that must
    not be repeated, the owner's decisions, the open questions.
+   Take both paths from your brief. If the brief gives none, they are `.claude/inspection/charter.md` and
+   `.claude/inspection/rules/{key}.md` in the repository you were started in.
 3. Your duties file, whose absolute path is in your brief — your mandate, what to check at a plan and at a
    review, and when you refuse the stamp. If the brief names no such file, work from the rulebook alone and
    say so under "Not covered".

@@ -7,6 +7,11 @@ A sitting needs the project's charter. If `.claude/inspection/charter.md` does n
 the inspection has not been set up in this project and ask whether to run setup now; it is a long step and the
 user decides when to spend it.
 
+The charter, the rulebooks and the agents are often ignored by git, and then a git worktree does not have
+them. In a worktree without a charter, look in the main checkout (the first line of `git worktree list`)
+and use the files there. Briefs always carry absolute paths, so an inspector reads the right files wherever
+it runs.
+
 ## 1. Fix the subject
 
 Every inspector must look at exactly the same thing.
