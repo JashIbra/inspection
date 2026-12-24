@@ -218,7 +218,8 @@ no stamp.
 
 ## 10. What the sitting teaches the rulebooks
 
-The rulebooks are meant to grow from real cases:
+The rulebooks are meant to grow from real cases. A defect that a sitting let through and that came up later
+is handled by `lessons.md`. The rest:
 
 - The owner overrules a finding: write the decision into that inspector's rulebook under "Owner's decisions"
   with the date, so that it is not raised again.

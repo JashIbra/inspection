@@ -46,6 +46,7 @@ In this skill, the same for every project:
 - `common.md` — this file: what the three skills share.
 - `setup.md` — how the inspection is founded in a project.
 - `sitting.md` — how a sitting runs, the form of a stamp, the record.
+- `lessons.md` — what to do when a defect that passed a sitting comes up later.
 - `templates/` — the files setup writes.
 
 All of these lie in the folder of this file.
@@ -58,6 +59,7 @@ In the project, written by setup:
   rules.
 - `.claude/agents/inspector-<key>.md` — the inspector as an agent.
 - `.claude/inspection/records/` — the records of sittings.
+- `.claude/inspection/misses.md` — the defects the inspection missed, kept as cases to test the duties on.
 
 Inspectors are given absolute paths to their files in the brief.
 
@@ -117,5 +119,8 @@ plan mode, and stop.
 11. **Leave the place cleaner than it was found.** What the change alters or copies is fixed now and blocks
     until then; what it leaves alone is named and gets a note at the place; a defect in behaviour goes to
     the user as a question. Rule two of `inspectors/code-principles.md` is the full text.
+12. **A miss is a lesson.** When a defect that passed a sitting comes up later, the session that learns of
+    it follows `lessons.md` at once, unasked: why the inspector did not see it, which class of defect it is,
+    and where the lesson is written so that the next inspector knows it beforehand.
 
 Rules 10 and 11 are spelled out in `inspectors/code-principles.md`.

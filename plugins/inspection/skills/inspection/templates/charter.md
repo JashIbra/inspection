@@ -54,6 +54,11 @@ One question has one owner. Where two mandates meet in this project:
 {Whether git ignores `.claude/inspection/` and `.claude/agents/` here, so whether the files stay on this
 machine or are shared with the team. The rulebook of security names exact weak places.}
 
+## Lessons for the skill
+
+{General lessons from defects the inspection missed in this project, kept here until the skill itself carries
+them. Every inspector reads them. Remove the section while there are none.}
+
 ## Setup
 
 Setup finished on {date}. This line is written last; a charter without it belongs to a setup that was
