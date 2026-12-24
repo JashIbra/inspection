@@ -30,10 +30,12 @@ Every inspector must look at exactly the same thing.
 
 ## 2. Seat the inspectors
 
-Read the charter. Seat the inspector of security always. Seat each other inspector when the charter has it for
-the part the subject touches, and its "Sits when" holds for this subject. When in doubt, seat. For every
-inspector the project has that you leave out, write one line why; that line goes in the record, so that an
-absent stamp is a stated decision and not a silence.
+Read the charter. Seat the inspector of security always. Seat each other inspector when the charter has it
+for the part the subject touches and the "At a sitting" line of its "Sits when" holds for this subject. When
+in doubt, seat. A subject outside every part the charter names gets the inspectors of architecture and of
+security, and the report tells the user that the charter does not cover it. For every inspector the project
+has that you leave out, write one line why; that line goes in the record, so that an absent stamp is a
+stated decision and not a silence.
 
 ## 3. Brief them
 

@@ -6,8 +6,9 @@ can be in, and renders without avoidable work.
 
 ## Sits when
 
-The part has a user interface, and the change touches what a person sees or touches, or the state behind it.
-A part with no interface (a server, a library without UI) has no inspector of design.
+- In a project: the part has a user interface: screens, pages, or a command line that a person types into
+  and reads. A server or a library without one has no inspector of design.
+- At a sitting: the subject touches what a person sees or does, or the state behind it.
 
 ## Leaves to the other inspectors
 

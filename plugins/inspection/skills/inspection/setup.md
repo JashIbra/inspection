@@ -55,11 +55,12 @@ and puts it in the final report to whoever started it.
 
 ## 2. Seat the inspectors
 
-For each part, go through the seven duties files and decide by each one's "Sits when" whether that inspector
-applies. Only one question is answered here: does this side exist in the part at all (screens, more than one
-platform, data kept across releases). Whether an inspector sits on a particular change is decided later, at
-each sitting. Tell the user the result in one line per inspector: seated for which parts, and the evidence. Name
-the inspectors that were not seated and why. Ask the user only when the evidence contradicts itself.
+For each part, go through the seven duties files and decide by the "In a project" line of each one's "Sits
+when" whether that inspector applies. Only one question is answered here: does this side exist in the part
+at all. Whether an inspector sits on a particular change is decided later, at each sitting, by the "At a
+sitting" line. Tell the user the result in one line per inspector: seated for which parts, and the
+evidence. Name the inspectors that were not seated and why. Ask the user only when the evidence contradicts
+itself.
 
 ## 3. Survey
 

@@ -6,9 +6,12 @@ threads are respected.
 
 ## Sits when
 
-The part ships to more than one platform from shared code (operating systems, browser families, form factors
-such as phone, tablet, desktop, TV), and the change touches shared code, platform-specific code, or behaviour
-that can differ between targets. A part with a single target has no inspector of cross-platform.
+- In a project: the part is built for more than one target from shared code, with code or builds that
+  differ by target (operating systems, browser families, form factors such as phone, tablet, desktop, TV).
+  One code base that merely runs on several systems, with nothing specific to any of them, has no inspector
+  of cross-platform, and neither has a part with a single target.
+- At a sitting: the subject touches shared code, platform-specific code, or behaviour that can differ
+  between targets.
 
 ## Leaves to the other inspectors
 

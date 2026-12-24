@@ -6,10 +6,11 @@ unless the owner decided otherwise.
 
 ## Sits when
 
-The part keeps data across releases (a server database, a database on the device, files, saved settings, a
-cache with a format), and the change touches the schema, a stored format, how existing data is read or
-filtered, or fills new columns or tables from existing data. A part that stores nothing has no inspector of
-migration and data.
+- In a project: the part keeps data across releases (a server database, a database on the device, files,
+  saved settings, a cache with a format). A part that stores nothing has no inspector of migration and
+  data.
+- At a sitting: the subject touches the schema, a stored format, how existing data is read or filtered, or
+  fills new columns or tables from existing data.
 
 ## Leaves to the other inspectors
 

@@ -7,7 +7,8 @@ unnoticed.
 
 ## Sits when
 
-Always. Every change has a structure, even a small one.
+- In a project: always.
+- At a sitting: always. Every change has a structure, even a small one.
 
 ## Leaves to the other inspectors
 

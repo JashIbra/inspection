@@ -5,8 +5,9 @@ that would catch the breakage are different things, and only the second earns th
 
 ## Sits when
 
-The change alters behaviour, which is nearly every change. At a plan the inspector judges the test design
-before any code exists.
+- In a project: the part has behaviour, which is nearly every part.
+- At a sitting: the subject alters behaviour, or touches tests, lint configuration, a baseline of known
+  violations or the automatic run. At a plan the inspector judges the test design before any code exists.
 
 ## Leaves to the other inspectors
 

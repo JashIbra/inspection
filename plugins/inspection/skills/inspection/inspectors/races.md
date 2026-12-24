@@ -6,10 +6,12 @@ for.
 
 ## Sits when
 
-The change touches code where that can happen: shared mutable state, asynchronous work, start, stop and cancel,
-retries, timers, callbacks from another thread, concurrent requests on one record, background jobs, several
-instances of a service. In practice that is most changes with behaviour; a change of text or of static layout
-does not call this inspector.
+- In a project: the part has work that can run at once or out of order: threads, asynchronous work, several
+  requests or several processes on one record or one file. A part of static text or layout has none.
+- At a sitting: the subject touches code where that can happen: shared mutable state, asynchronous work,
+  start, stop and cancel, retries, timers, callbacks from another thread, concurrent requests on one
+  record, background jobs, several instances of a service. In practice that is most changes with
+  behaviour; a change of text or of static layout does not call this inspector.
 
 ## Leaves to the other inspectors
 

@@ -6,8 +6,10 @@ side that the attacker controls.
 
 ## Sits when
 
-Always, at every sitting. A change that looks unrelated to security is exactly the one that opens a door
-unnoticed, so this inspector is never left out by the chair's judgement.
+- In a project: always.
+- At a sitting: always, the first on a branch and every later one. A change that looks unrelated to
+  security is exactly the one that opens a door unnoticed, so this inspector is never left out by the
+  chair's judgement, and its stamp is never carried over from an earlier commit.
 
 ## Leaves to the other inspectors
 
