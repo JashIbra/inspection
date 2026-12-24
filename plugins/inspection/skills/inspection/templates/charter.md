@@ -53,3 +53,8 @@ One question has one owner. Where two mandates meet in this project:
 
 {Whether git ignores `.claude/inspection/` and `.claude/agents/` here, so whether the files stay on this
 machine or are shared with the team. The rulebook of security names exact weak places.}
+
+## Setup
+
+Setup finished on {date}. This line is written last; a charter without it belongs to a setup that was
+interrupted.

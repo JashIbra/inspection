@@ -7,9 +7,24 @@ to the owner. The result is the charter, one rulebook per inspector, and the ins
 The rulebooks written here are applied at every later sitting, so a mistake in them repeats every time. Spend
 the care here: use the most capable model available for the survey and for the checking in step 4.
 
-If `.claude/inspection/charter.md` already exists, this is a re-survey: keep every entry under "Owner's
-decisions" and every rule id, survey again, and show the user what changed (rules added, retired, reworded).
-A rule that no longer holds is marked retired with the date, never deleted or renumbered.
+Setup is started in one of two ways: by the user, with the skill `inspection`; or by a sitting that found no
+inspection in the project (see "The founding comes first" in `common.md`). The steps are the same. Where
+they differ, the step says so.
+
+**A re-survey.** In a project where the inspection is complete, setup runs again only because the user
+asked for it in words. Keep every entry under "Owner's decisions" and every rule id, survey again, and show
+the user what changed (rules added, retired, reworded). A rule that no longer holds is marked retired with
+the date, never deleted or renumbered.
+
+**Resuming an interrupted setup.** "The founding comes first" in `common.md` says when a setup is complete.
+Anything less is a setup that was interrupted. Do not start over and do not call it done; finish it:
+
+- no charter: do steps 1 and 2 again, which is cheap. A rulebook that already exists is kept as it is;
+- a seated inspector without a rulebook: survey that inspector alone, steps 3 to 7;
+- a rulebook without its agent: write the agent from the template;
+- everything there except the closing line: write the line.
+
+Say in one line what was found and what is being finished.
 
 ## 1. Map the project
 
@@ -134,9 +149,12 @@ remarks.
 
 From `templates/`:
 
-- `.claude/inspection/charter.md` from `charter.md`;
 - `.claude/inspection/rules/<key>.md` from `rulebook.md`, one per seated inspector;
-- `.claude/agents/inspector-<key>.md` from `agent.md`, one per seated inspector.
+- `.claude/agents/inspector-<key>.md` from `agent.md`, one per seated inspector;
+- `.claude/inspection/charter.md` from `charter.md`, without its closing line.
+
+When every file is written, and only then, add the closing line of the charter, "Setup finished on …". It
+is what tells a later call that the founding is complete.
 
 Write a rule as one sentence that can be checked against a change, then why it exists, then where the code
 shows it. Give each rule an id with its inspector's prefix: `ARCH`, `DES`, `SEC`, `XP`, `DATA`, `RACE`, `TEST`. One
@@ -164,8 +182,10 @@ more field after the stamp, "Rulebook trouble": the rules by which the inspector
 rules that fired on code it judges sound. The purpose is to
 test the rulebooks, not that change: a rule by which an inspector could not decide is too vague and gets
 reworded; a rule that fires on sound code is wrong and gets fixed or dropped. Tell the user that this was a
-trial. Skip this step when the user asked to keep the cost down, when nobody is there to read its result, or when
-the base branch has no merged change yet, and say that it was skipped and why.
+trial. Skip this step when the user asked to keep the cost down, when nobody is there to read its result, or
+when
+the base branch has no merged change yet, and say that it was skipped and why. Skip it too when a sitting
+started this setup: the sitting that follows is the first trial of the rulebooks.
 
 ## 9. Report
 
@@ -180,3 +200,5 @@ Short, in the user's language:
 - where the files are, and whether git tracks them.
 
 The detail is in the rulebooks. Fixing the debts is separate work, started only when the owner asks.
+
+When a sitting started this setup, keep the report to those lines and go on to the sitting at once.

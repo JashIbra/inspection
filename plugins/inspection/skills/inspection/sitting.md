@@ -3,9 +3,9 @@
 A sitting puts one subject before the inspectors and ends with a stamp from each. There are two kinds: on a
 plan, before any code is written, and on a review, when the change is finished.
 
-A sitting needs the project's charter. If `.claude/inspection/charter.md` does not exist, tell the user that
-the inspection has not been set up in this project and ask whether to run setup now; it is a long step and the
-user decides when to spend it.
+A sitting needs the project's charter, rulebooks and agents: "The founding comes first" in `common.md` says
+what to do before anything else. Briefs always carry absolute paths, so an inspector reads the right files
+wherever it runs, a git worktree included.
 
 The charter, the rulebooks and the agents are often ignored by git, and then a git worktree does not have
 them. In a worktree without a charter, look in the main checkout (the first line of `git worktree list`)
