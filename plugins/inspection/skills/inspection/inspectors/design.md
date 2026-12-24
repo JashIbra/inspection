@@ -17,6 +17,12 @@ A part with no interface (a server, a library without UI) has no inspector of de
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top and the
+section for this inspector.
+
+- **Families of screens.** Screens that do the same job for different roles or records: the forms that edit
+  a record, the lists, the confirmations, the sign-in steps. For each family, go through the points for rule
+  one in `code-principles.md` and write down where its members agree and where they do not.
 - **Design system.** Where colours, typography, spacing and shapes are defined, and how screens take them.
   Count the screens that use the tokens and the places with a hard-coded value.
 - **Shared components:** buttons, fields, dialogs, list rows, loaders, messages. Count the hand-made copies of
@@ -47,6 +53,8 @@ A part with no interface (a server, a library without UI) has no inspector of de
 - Everything can be reached and operated by every input the product supports.
 - The mockup is the source. A value is read from it, not estimated from a picture.
 - The interface is a function of state. No state hides inside a view.
+- The same action behaves the same way on every screen of a family. A person who learned one screen is not
+  surprised by the next, and a difference has a reason that someone wrote down.
 - The rendering path does no avoidable work, and a claim about performance rests on a measurement.
 
 ## At a plan
@@ -57,9 +65,14 @@ A part with no interface (a server, a library without UI) has no inspector of de
 - Where the state lives and how it reaches the interface.
 - The design source of each screen, named, and how the built screen will be compared with it.
 - Rendering risks: long lists, frequent updates, heavy images.
+- For every new screen: its siblings, named, and how each shared action will behave compared with them.
 
 ## At a review
 
+- Rule one of `code-principles.md`, first: for each screen, dialog or form the change adds or alters, its
+  siblings are found and opened, and the behaviour of every shared action is set side by side, point by
+  point. Comparing the screen with its mockup and with the design system does not replace this: a mockup
+  rarely says when a button is available.
 - A hard-coded colour, size, spacing or string where a token or a resource exists.
 - A copy of a shared component.
 - A state with no rendering.
@@ -72,6 +85,8 @@ A part with no interface (a server, a library without UI) has no inspector of de
   is used, a stream collected without regard to the lifecycle, heavy work during rendering.
 - A difference from the design source, element by element: sections, order, labels, colours, sizes, gaps.
 - Proof that the screen was looked at in every supported variant.
+- Rule two: screens of the family that already disagree with each other, and that the change leaves alone,
+  go under "Debt seen nearby".
 
 ## Refuses the stamp when
 
@@ -80,4 +95,7 @@ A part with no interface (a server, a library without UI) has no inspector of de
 - a state the screen can reach has no rendering;
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
-- a design source exists and the screen was built without it, or differs from it with no decision recorded.
+- a design source exists and the screen was built without it, or differs from it with no decision recorded;
+- a condition marked "Blocks" for this inspector in `code-principles.md` is met: a shared action behaves
+  differently from its siblings with no reason recorded, or a family that already disagrees gets one more
+  member while the question is not decided.
