@@ -26,7 +26,8 @@ that can differ between targets. A part with a single target has no inspector of
 - **Platform services** and the seam each one sits behind: storage, files and paths, network, permissions,
   notifications, background work, audio and camera, biometrics, clipboard, links into the app, time and locale.
 - **Lifecycle** on each target: the process being killed and restored, a screen being recreated, the app going
-  to the background or being suspended, a window being resized, the app being closed.
+  to the background or being suspended, a window being resized, the app being closed. Whether one app runs
+  as several operating-system processes on a target (a service, a widget, an extension), and what they share.
 - **Threads and memory** rules of each target: what must run on the main thread, what must not.
 - **Dependencies.** Whether each library exists for every target, and whether a single-platform library is
   used from shared code.
