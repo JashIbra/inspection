@@ -124,8 +124,9 @@ this project.
 
 ## 6. Put the open questions to the owner
 
-All at once, each as a short choice: the two ways, the count of each in the code, what each costs, and your
-recommendation. Write every answer into the rulebook under "Owner's decisions" with the date. Questions left
+When a part has no architecture or no tests, the proposed shape or way of testing is the first question:
+the rules for new code depend on the answer. Then the rest, all at once, each as a short choice: the two
+ways, the count of each in the code, what each costs, and your recommendation. Write every answer into the rulebook under "Owner's decisions" with the date. Questions left
 unanswered stay under "Open questions", and until they are decided an inspector may raise them only as
 remarks.
 
@@ -170,8 +171,10 @@ the base branch has no merged change yet, and say that it was skipped and why.
 
 Short, in the user's language:
 
+- first, any grade "rework advised" or "rebuild advised" from the inspector of architecture or of tests:
+  what is broken, what it keeps producing, and the way out that the inspector advises;
 - the verdict on the project, one line per inspector: sound, sound with debts (the heaviest one named), or
-  unsound in a named respect;
+  unsound in a named respect; for architecture, also the shape found in each part, or that none was found;
 - how many rules were adopted, how many habits are marked "do not repeat", how many questions wait for the
   owner;
 - where the files are, and whether git tracks them.
