@@ -70,6 +70,56 @@ structure the trade accepts for a server, a web front end and an app, and what e
 - In a matter of taste the project's existing way wins. Consistency is worth more than a local improvement.
 - A failure is loud and specific. An impossible state is not papered over.
 
+## The grade
+
+The survey ends with one grade for each part. It stands first in the rulebook's assessment, with the shape,
+and it decides what the owner is told.
+
+- **Accepted.** The part has a shape and keeps its promises. The shape and the project's own additions
+  become rules. An addition is kept when it does not break a line of "What every shape keeps true"; one
+  that does is a habit under "Do not repeat".
+- **Accepted with corrections.** The shape is there and most of the code keeps it, but some promises are
+  broken in a countable number of places. Each breach is a habit under "Do not repeat", with its places
+  listed as debt. The owner gets the corrections in the order worth doing them, most damaging first, each
+  with what it costs to leave. New code follows the shape from now on.
+- **Rework advised.** The structure itself makes change unsafe. This grade needs at least one of the
+  following, shown with counts:
+  - most parts or features stand in one cycle of dependencies, so nothing can be changed or tested alone;
+  - the rules of the product are written inside the delivery (handlers, screens, queries) in most features,
+    so no rule can be tested without the server or the screen and each rule exists in several copies;
+  - storage or the network is reached from everywhere, so no change of either stays in one place;
+  - one piece of state has several writers and no owner across the app;
+  - the three traced features share no path at all (see below).
+  The owner is told first, before any other finding: what is broken, which defects it will keep producing,
+  the shape advised, and the way there in steps that each leave the product working (new code in the new
+  shape; one feature moved at a time; a guard test that stops the old way from growing). The rework is the
+  owner's decision and separate work. It is never started inside an inspection and never smuggled into an
+  unrelated change.
+
+A breach in a few places is never "rework advised", however ugly. The grade follows the counts.
+
+## When the part has no architecture
+
+A part has no architecture when the three traced features pass through different kinds of classes, nobody
+can say where a new rule goes, and nothing in writing or in a test declares a structure. Then:
+
+1. Say so plainly in the assessment. Do not dress a coincidence up as a convention.
+2. Propose one shape from `architecture-shapes.md` for the kind of part. Choose by the size of the part, how
+   much logic it holds, how many entry points it has, and what its framework makes natural; choose the
+   simplest shape that fits, and say why not the one above it. Name what the part already does that matches
+   the shape, so the move is as short as possible.
+3. Write the shape as a short set of rules for new code only: where a new feature puts its entry point, its
+   rules, its data access and its wiring, and which way dependencies go.
+4. Put the choice to the owner as the first question of setup. A structure is costly to change, and the
+   choice needs knowledge of where the product is going.
+5. Until the owner answers, the lines of "What every shape keeps true" are applied as they stand, and the
+   proposed shape only as remarks. Once the owner confirms, the rules of step 3 are adopted: every new
+   feature is written in the shape, and the old code is known debt that is moved feature by feature when
+   the owner asks.
+
+The grade of such a part is "rework advised" when its size already makes the lack costly, and "accepted
+with corrections" when it is still small enough to grow into the shape.
+
 ## At a plan
 
 - For every new piece: where it lives, and why there under the rulebook.
