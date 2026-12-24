@@ -78,6 +78,29 @@ took on each point and judges its tests by that way, not by the other one.
 - **How a contract with separately released code is held.** A test on each side against a shared
   description, a recorded exchange, or tests through the real counterpart.
 
+## The grade
+
+The survey ends with one grade for each part. It stands first in the rulebook's assessment.
+
+- **Accepted.** The tests would catch a breakage of what matters, and the project's way of testing is
+  consistent. That way becomes the rules, with the project's own additions.
+- **Accepted with corrections.** The tests are trustworthy on the whole, with habits that weaken them in a
+  countable number of places. Each habit goes under "Do not repeat"; the owner gets the corrections in the
+  order worth doing them. New tests follow the sound way from now on.
+- **Rebuild advised.** A green run proves little. This grade needs at least one of the following, shown
+  with counts: most sampled tests would stay green if the behaviour broke; most of the behaviours that
+  matter have no test; the suite cannot be run, or is so unstable that a red run is ignored. The owner is
+  told first: what a green run does and does not prove today, and the way out in steps (make the suite run
+  and gate changes; cover the behaviours that matter most, each test seen failing; then widen). It is the
+  owner's decision and separate work.
+
+## When the part has no tests
+
+Say so plainly. Propose a way of testing for the kind of part from the points above, the simplest that would
+catch its likely defects, as a short set of rules for new code: which level, what stands in for
+dependencies, how a run is started. Put it to the owner as a question of setup. Until the owner answers, the
+yardstick applies as it stands: a change of behaviour still comes with a test that would fail.
+
 ## At a plan
 
 - The behaviours and corner cases that will get a test, listed, with the level of each.
