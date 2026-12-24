@@ -62,7 +62,8 @@ section for this inspector.
 
 - Which existing tokens and components each screen uses, and the reason for every new one.
 - Every state of every screen, listed.
-- Themes, directions, sizes and inputs the screen must hold in, and how each will be checked.
+- Themes, directions, sizes and inputs the screen must hold in, and how each will be checked. For a form:
+  the order of its fields, and what the keyboard's action key does on the last one.
 - Where the state lives and how it reaches the interface.
 - The design source of each screen, named, and how the built screen will be compared with it.
 - Rendering risks: long lists, frequent updates, heavy images.
@@ -95,6 +96,13 @@ Then, on the code the change writes:
 - An element that disappears or glares in another theme: a border equal to the background, a light fill, a
   fixed tint on an icon, an image without a background.
 - A layout that breaks in the other text direction, at a larger text scale or at another size.
+- Input, walked through every form the change adds or alters, from its first field to its submit, once
+  for each way of input the product supports (touch with the on-screen keyboard, a hardware keyboard, a
+  remote): where the keyboard's action key leads on each field, and what it does on the last one, where
+  nothing follows and it must end the input; whether the field being typed in stays visible above the
+  keyboard; where the focus stands after a refused submit. A shared block of fields is read where it is
+  used: what it does on its own last field is right only if the screen has nothing after it, or can say
+  so.
 - Something unreachable by keyboard or remote, or focus that is lost or invisible.
 - A missing label for a screen reader.
 - A rendering defect on a path that runs often: unstable inputs, missing list keys, state read higher than it
