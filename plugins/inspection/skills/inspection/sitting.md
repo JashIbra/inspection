@@ -80,7 +80,8 @@ data and does not say what happens to the rows that exist is refused for the omi
 
 - Open the place of every blocking finding and follow its "What goes wrong" yourself. If it does not hold,
   drop it, and keep the reason in the record. Then that inspector's verdict is recounted from what remains.
-- Where two inspectors report one defect, keep it with the one whose mandate it falls under.
+- Where two inspectors report one defect, keep it with the one whose mandate it falls under, by the borders
+  written in the charter. If an adopted rule of either makes it blocking, it blocks.
 - Pass each "For another inspector" line to that inspector if it was seated and has not reported the same.
   If it was not seated, seat it now for that point.
 
