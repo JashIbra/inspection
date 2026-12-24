@@ -13,6 +13,8 @@ unnoticed, so this inspector is never left out by the chair's judgement.
 
 - Whether stored data survives an update: the inspector of migration and data.
 - Double effects of concurrent requests with no attacker involved: the inspector of races.
+- Whether a limit against abuse exists is this inspector's question. Whether a limit, kept in the memory of
+  one process, still holds when the service runs as several instances: the inspector of races.
 
 ## Survey: what to find out about the project
 
@@ -22,12 +24,20 @@ unnoticed, so this inspector is never left out by the chair's judgement.
   refreshed and are revoked, second factors.
 - **Authorisation.** How each entry point decides who may act on which object, and where that check lives.
   Whether the default is refusal. Whether an object is checked against the caller (can one user read another's
-  record by changing an id). Sample the entry points and count those with an explicit check.
+  record by changing an id). Count over all entry points where a search can do it; where it cannot, sample at
+  least twenty and say how they were chosen.
+- **What the server believes.** Every value the server takes on the client's word: headers that name the
+  app or its version, a role, a price, an owner's id or a device id in the body, a time, a file type.
 - **Input.** Where it is validated. Surfaces for injection: queries, shell, file paths, markup,
   deserialisation, uploaded files.
 - **Secrets.** Where they live and how they are loaded. Search the repository and its history for committed
-  ones. Look for secrets in logs, error messages, string conversions of objects, crash reports and analytics.
+  ones (the tracked files, and a search of the history for the usual key names; say how far back it went).
+  Look for secrets in logs, error messages, string conversions of objects, crash reports and analytics.
 - **Personal data.** What is collected, where it is stored, whether it is logged or masked, how it is deleted.
+- **Data that leaves the system.** Which outside services receive personal data or content (analytics, push,
+  mail, language models, storage), and what exactly is sent.
+- **Public by address.** Files or pages protected only by an address that is hard to guess: what they hold,
+  and whether the address expires.
 - **Transport.** Encryption, certificate checks, exceptions that allow plain text.
 - **Client and device.** How tokens are stored, what a device backup exposes, components and links other apps
   can call, embedded browsers, the clipboard, debug features and test back doors reachable in a release build,
@@ -53,6 +63,8 @@ unnoticed, so this inspector is never left out by the chair's judgement.
 - A sensitive action leaves a trail.
 - A legitimate way around the normal flow is a separate door named for what it does, never a hidden meaning of
   an ordinary parameter.
+- An address that is hard to guess is not a permission. What is private is served only after a check of the
+  caller, or by an address that expires.
 
 ## At a plan
 
@@ -88,3 +100,12 @@ enough detail to fix, and keep the record of it out of public places.
 - an existing control is weakened and the owner has not decided so;
 - input reaches a query, a shell, a path or markup unescaped;
 - a test back door or debug feature is reachable in a release build.
+
+A secret or a weakness that was already in a file before the change is known debt, even when the change
+touches that file. It blocks only when the change adds a secret, copies one to a new place, or widens who can
+reach the weak spot.
+
+## Where this rulebook is kept
+
+The rulebook of security names the exact weak places of the project. Setup tells the owner so, and warns when
+the repository would publish it: a public repository that tracks `.claude/`. The owner decides where it lives.
