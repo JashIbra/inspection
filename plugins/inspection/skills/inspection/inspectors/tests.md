@@ -55,6 +55,29 @@ before any code exists.
 - The full suite is run before work is called done.
 - A test reads as a statement of how the product behaves.
 
+## Known ways of testing
+
+Sound projects differ on these points, and each way below is accepted. The survey names the way the project
+took on each point and judges its tests by that way, not by the other one.
+
+- **Where most tests sit.** Many small unit tests under few integration tests (the pyramid), or most tests
+  at the integration level with few unit tests (often called the trophy). The first fits code rich in pure
+  rules; the second fits code whose risk is in the seams: queries, wiring, the wire format. Unsound in both:
+  a level that is empty where the defects of the project actually come from.
+- **What stands in for a dependency.** Hand-written fakes that behave like the real thing, mocks set up per
+  test, or the real dependency (a real database, a real server in the test process). Each is sound in its
+  place. Unsound: a mock used to prove something only the real dependency can prove, such as a query, a
+  lock or a constraint.
+- **What a test asserts.** The state or the answer after the action, or the messages sent to a collaborator.
+  The second is sound only where the message is the effect.
+- **When the test is written.** Before the code, or after it. Either is accepted when the test was seen
+  failing.
+- **How the interface is tested.** Tests that drive the interface and read what is shown, comparison of
+  rendered pictures, or both. Unsound: pictures that are accepted again without being looked at.
+- **How cases are chosen.** Listed examples, tables of cases, or generated inputs with a stated property.
+- **How a contract with separately released code is held.** A test on each side against a shared
+  description, a recorded exchange, or tests through the real counterpart.
+
 ## At a plan
 
 - The behaviours and corner cases that will get a test, listed, with the level of each.
