@@ -21,6 +21,9 @@ does not call this inspector.
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top and the
+section for this inspector.
+
 - **The concurrency model** of each part: threads, coroutines, async and await, an event loop, actors. Which
   primitives the project allows and which it bans. Conventions for dispatchers or executors. Main-thread rules.
 - **Ownership of work.** Who starts long-lived work, who stops it, how its lifetime is tied to a screen, a
@@ -87,6 +90,9 @@ Look for each class of defect:
 - a retry that is not idempotent;
 - state that silently assumes a single instance;
 - a transaction that covers too little, or holds too much for too long.
+
+A test that fails once in a while is a race until it is shown not to be: when the change or its evidence
+mentions one, look for the order of events behind it.
 
 For every finding, give the interleaving as numbered steps: the order of events that produces the wrong result.
 A race without an interleaving is a suspicion, and it is reported as a remark, not as a blocking finding.

@@ -25,6 +25,16 @@ Not seated:
 
 1. **{Inspector}** — `{path:line}` — {the remark.}
 
+### Debt seen nearby
+
+1. **{Inspector}** — `{path:line}` — {what is wrong; the other places; how it should become.} Note left in
+   `{commit}` / added to rule {id} of the rulebook.
+
+### Defects seen nearby
+
+1. **{Inspector}** — `{path:line}` — {who does what, and what wrong thing happens.} {Recorded as a task /
+   declined by the owner on {date} / waiting for the owner.}
+
 ### Dropped by the chair
 
 - **{Inspector}** — `{path:line}` — {the finding, and why it did not hold when checked.}

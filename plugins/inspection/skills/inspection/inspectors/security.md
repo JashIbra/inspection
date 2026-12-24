@@ -18,6 +18,9 @@ unnoticed, so this inspector is never left out by the chair's judgement.
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top. Nothing
+else in it is this inspector's.
+
 - **Actors and assets.** In one paragraph: who can reach the system (anonymous caller, each role, an
   administrator, a stolen device, a modified client) and what is worth protecting.
 - **Identity.** How a caller is authenticated: tokens or sessions, where they are kept, how they expire, are

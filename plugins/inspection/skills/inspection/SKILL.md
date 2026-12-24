@@ -32,6 +32,9 @@ app that stores nothing has no inspector of migration and data. Setup decides th
 
 In this skill, the same for every project:
 
+- `inspectors/code-principles.md` — the principles of clean code, each with the one inspector who answers
+  for it, and the two rules every inspector applies: compare the new with the like, and leave the place
+  cleaner than it was found.
 - `inspectors/architecture-shapes.md` — the known shapes of architecture for a server, a web front end and
   an app, which the inspector of architecture recognises, proposes and grades by.
 - `inspectors/<key>.md` — the standing duties of each inspector: its mandate, what to find out about a project,
@@ -74,7 +77,7 @@ that spans them gets a sitting in each.
 3. **A harmful habit is not a precedent.** What the survey judged harmful, in many places or in one, is
    written under "Do not repeat":
    new code does the stated alternative even though old code does otherwise. Old code that the change does not
-   touch is known debt and is not held against the change.
+   touch does not block the change; it is still named, by rule 11.
 4. **One owner per question.** Each rule and each finding belongs to exactly one inspector. Something outside
    an inspector's mandate is passed on in one line, not judged.
 5. **Inspectors read; they do not edit.** No inspector changes a file, the git state, or anything outside the
@@ -87,3 +90,14 @@ that spans them gets a sitting in each.
    rule, a guard test) is referred to, not copied.
 9. **Speak to the user briefly and in their language.** The verdict first, then each refusal in one line that
    says what breaks and for whom. Details go in the record.
+10. **The like is compared with the like.** A new thing is set beside the things of the same kind the project
+    already has before it is judged. The same action behaves the same way wherever a person meets it, and one
+    piece of logic has one home; a difference needs a reason that someone wrote down. What a person sees is
+    the inspector of design's; one logic written in several places is the inspector of architecture's.
+11. **Leave the place cleaner than it was found.** A quality problem in logic that the change alters, or one
+    more copy of it, is fixed now, in a commit of its own, and blocks until then. A quality problem in old
+    code that the change leaves alone does not block: the inspector names it, and a note is left at the place
+    for the next person. A defect in behaviour found in old code is reported to the user as a question, not
+    left as a note. Only what must change together is united.
+
+Rules 10 and 11 are spelled out in `inspectors/code-principles.md`.

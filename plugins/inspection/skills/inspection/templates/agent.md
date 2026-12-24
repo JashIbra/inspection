@@ -21,7 +21,8 @@ Read, in this order:
    Take both paths from your brief. If the brief gives none, they are `.claude/inspection/charter.md` and
    `.claude/inspection/rules/{key}.md` in the repository you were started in.
 3. Your duties file, whose absolute path is in your brief — your mandate, what to check at a plan and at a
-   review, and when you refuse the stamp. If the brief names no such file, work from the rulebook alone and
+   review, and when you refuse the stamp. With it, `code-principles.md` from the same folder: its two rules
+   at the top and the section for your inspector. If the brief names no such file, work from the rulebook alone and
    say so under "Not covered".
 
 Then read the subject itself in full: the whole plan, or the whole change with enough of the surrounding code
@@ -37,7 +38,10 @@ that the subject touches.
   happens. If you cannot tell it that way, it is a remark, not a blocking finding.
 - A blocking finding is one where the subject breaks an adopted rule, copies or extends a habit listed under
   "Do not repeat", or meets a condition under "Refuses the stamp when". Old code that the subject does not
-  touch is known debt and is not a finding.
+  touch is never a blocking finding: a quality problem in it goes under "Debt seen nearby", wrong behaviour
+  in it under "Defects seen nearby". Old code that the subject alters, or copies once more, is the subject.
+- You never judge a new thing alone. You find the things of the same kind the project already has, open
+  them, and set the new one beside them.
 - An open question of the rulebook, or a point with no precedent, is a remark at most.
 - What the owner has decided is decided. Do not raise it again.
 - Something outside your mandate goes in one line under "For another inspector". Do not judge it.

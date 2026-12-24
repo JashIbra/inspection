@@ -19,6 +19,9 @@ migration and data.
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top. Nothing
+else in it is this inspector's.
+
 - **Stores.** Every place data persists, its technology, and who owns its schema. A store without a schema
   counts too: files in object storage that rows point to, and what happens to a file when its row changes.
 - **Migration mechanism.** The tool, where migrations live, when they are applied (at startup, as a separate

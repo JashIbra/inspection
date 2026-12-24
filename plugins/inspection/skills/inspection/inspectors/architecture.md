@@ -19,6 +19,9 @@ Always. Every change has a structure, even a small one.
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top and the
+section for this inspector.
+
 Read `architecture-shapes.md`, which lies beside this file, before the survey. It lists the shapes of
 structure the trade accepts for a server, a web front end and an app, and what each keeps true.
 
@@ -52,7 +55,11 @@ structure the trade accepts for a server, a web front end and an app, and what e
   table: give the count as an upper bound and open at least five cases by hand. State that silently assumes
   one running instance (a cache, a registry in memory) is passed to the inspector of races.
 - **Near-duplicates.** Types, methods or layers that answer the same question and differ by a filter, a result
-  shape or a synonym in the name.
+  shape or a synonym in the name. Also one rule written in several places: the same condition, formula,
+  mapping or check of input for different roles or records. Judge each by the test of a true duplicate.
+- **The code itself**, by the survey lines of this inspector's section in `code-principles.md`: naming rules
+  in writing, limits a machine enforces, the longest functions and classes, how failures and absence are
+  expressed, which libraries are wrapped.
 - **What a machine already enforces:** architecture tests, module boundaries in the build, lint rules, and
   whether that machine runs by itself for the branch where work lands or only when a person starts it.
 
@@ -130,6 +137,8 @@ with corrections" when it is still small enough to grow into the shape.
 - Names of new concepts, checked against the product's vocabulary.
 - What is removed when the new thing replaces an old one, so that two ways of doing one job are not left.
 - Whether a simpler design does the same.
+- For every rule, condition, mapping or check the plan introduces: its siblings, found by rule one of
+  `code-principles.md`, and where the one home of that logic will be.
 
 ## At a review
 
@@ -140,7 +149,11 @@ Everything from the plan list, on the code, and also:
 - a contract changed without the plan for existing consumers;
 - code left dead by the change;
 - structural cost introduced by the change;
-- a README or rule that describes the changed structure and was not updated.
+- a README or rule that describes the changed structure and was not updated;
+- rule one of `code-principles.md`: for each piece of logic the change adds or alters, its siblings are
+  found and read, and a copy that would have to change together with them is a finding;
+- the principles of this inspector's section in `code-principles.md`, on the code the change writes;
+- rule two: quality problems in the old code around the change go under "Debt seen nearby".
 
 ## Refuses the stamp when
 
@@ -148,4 +161,5 @@ Everything from the plan list, on the code, and also:
 - logic sits in a layer the project keeps free of that kind of logic;
 - an existing concept gets a second home or a second name;
 - a contract with live consumers breaks and nothing says what happens to them;
-- a new pattern appears beside an existing one for the same job, and the owner has not decided on it.
+- a new pattern appears beside an existing one for the same job, and the owner has not decided on it;
+- a condition marked "Blocks" for this inspector in `code-principles.md` is met.

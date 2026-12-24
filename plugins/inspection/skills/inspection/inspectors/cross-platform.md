@@ -18,6 +18,9 @@ that can differ between targets. A part with a single target has no inspector of
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top. Nothing
+else in it is this inspector's.
+
 - **Targets.** Every platform, its minimum version and form factors. Which targets are built on every change,
   which are tested automatically, which are checked by hand, which are rarely looked at.
 - **The split.** What is shared and what is platform-specific, and by which mechanism: declarations with

@@ -17,6 +17,9 @@ before any code exists.
 
 ## Survey: what to find out about the project
 
+Read `code-principles.md`, which lies beside this file, with these duties: its two rules at the top and the
+section for this inspector.
+
 - **Levels and tools.** Unit, integration, interface and end-to-end tests: the frameworks, where the tests
   live, how they are named. On a part without screens the interface level is a test through the running
   service: a real request in, a real answer out. Tests of scripts count as a level of their own.
@@ -30,6 +33,8 @@ before any code exists.
 - **What the project requires per change:** a regression test for every bug fix, interface tests for an
   interface change, and the like.
 - **Health.** Flaky tests, skipped and ignored tests (count them), slow tests, tests that assert nothing.
+- **Silenced checks.** Suppressed warnings, lint rules switched off, baselines of known violations: the
+  count and the size of each, and whether a decision stands behind them.
 - **An honest sample.** Take about ten tests by a seeded random choice over all test methods (give the seed)
   and judge each: would it fail if the behaviour broke?
   Does it assert on an outcome or on which methods were called? Then take five behaviours that matter most to
@@ -116,6 +121,8 @@ yardstick applies as it stands: a change of behaviour still comes with a test th
 - The list of corner cases against the tests.
 - Determinism of every new test.
 - Tests removed, weakened, skipped or loosened in the diff.
+- A check silenced in the diff: a suppression, a lint rule switched off, a baseline extended.
+- The principles of this inspector's section in `code-principles.md`, on the tests the change writes.
 - Data built by new code where the old shape was needed.
 - Evidence of the full run: the command and the totals, with failures that existed before the change named
   apart from those the change caused.
@@ -128,5 +135,6 @@ finding.
 - a changed behaviour has no test that would fail if it broke;
 - a bug fix has no regression test shown failing before the fix;
 - a test was weakened, skipped or deleted so that the run passes;
+- a check was silenced so that the change gets through, with no decision recorded;
 - a new test depends on time, order or shared state;
 - the full suite was not run, or fails because of the change.
