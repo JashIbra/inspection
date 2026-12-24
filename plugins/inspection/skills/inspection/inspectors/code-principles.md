@@ -149,7 +149,9 @@ the handling of failures.
 **Classes and objects.** A class has one reason to change: it can be described in one sentence without "and".
 Look for: a method more interested in another class's data than in its own; reaching through a chain of
 objects to a far one; internals exposed that callers then lean on; a base type that knows its descendants; a
-class that builds its own collaborators instead of receiving them.
+class that builds its own collaborators instead of receiving them; a shared component that settles by
+itself what only its user can know (whether anything follows it, whether it is the last of a sequence),
+so that the user has no way to say otherwise.
 
 - These are remarks. They block only through a rule of the rulebook: the layering, a class listed as debt.
 
