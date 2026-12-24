@@ -18,18 +18,27 @@ before any code exists.
 ## Survey: what to find out about the project
 
 - **Levels and tools.** Unit, integration, interface and end-to-end tests: the frameworks, where the tests
-  live, how they are named.
+  live, how they are named. On a part without screens the interface level is a test through the running
+  service: a real request in, a real answer out. Tests of scripts count as a level of their own.
 - **How to run them.** The commands, how long a full run takes, what it needs (a database, containers, an
-  emulator), which runs gate a merge.
+  emulator), which runs gate a merge, and for which branches. A surveyor does not run the suite: it takes
+  the duration and the failures from saved results, CI logs and the commit history, and says which it used.
+  Where the project's documents disagree about how to run the tests, report the disagreement and which one
+  matches the code.
 - **Conventions.** Builders and fixtures for test data, the stand on fakes and mocks, control of time and
   randomness, real or in-memory storage, tools for asynchronous code.
 - **What the project requires per change:** a regression test for every bug fix, interface tests for an
   interface change, and the like.
 - **Health.** Flaky tests, skipped and ignored tests (count them), slow tests, tests that assert nothing.
-- **An honest sample.** Take about ten tests at random and judge each: would it fail if the behaviour broke?
+- **An honest sample.** Take about ten tests by a seeded random choice over all test methods (give the seed)
+  and judge each: would it fail if the behaviour broke?
   Does it assert on an outcome or on which methods were called? Then take five behaviours that matter most to
-  the product and look for the test that would catch a breakage of each.
-- **Guard tests** and what each one enforces.
+  the product and look for the test that would catch a breakage of each. The surveyor names the five it
+  chose; setup shows them to the owner, who may replace them.
+- **Guard tests** and what each one enforces. This inspector judges that a guard exists, runs and tests its
+  own scan; what it enforces belongs to the inspector of that side.
+- **Proof of red.** Where the project records that a test was seen failing: the commit body, the hand-over
+  report, a planted fault kept in the test. If nowhere, say so; the rulebook then names the place.
 
 ## Yardstick
 
