@@ -151,6 +151,12 @@ replace the check of each new dependency, and the reverse.
 - logic placed in a layer the project keeps free of it;
 - a contract changed without the plan for existing consumers;
 - code left dead by the change;
+- a new member of a closed set (a role, a kind, a status, a type of message): every place that chooses by
+  that set is found by a search, the places the change did not touch included, and each is read for what
+  the new member gets there. The set is searched under every form it takes in the code: the enumeration
+  itself, and each type the change gives a new variant for that member (its state, its content, its
+  screen), because a choice is often made over the variant and not over the enumeration. A fall-through
+  that hands the new member an empty or a wrong result is a finding against the change;
 - structural cost introduced by the change;
 - a README or rule that describes the changed structure and was not updated;
 - rule one of `code-principles.md`: for each piece of logic the change adds or alters, its siblings are
@@ -164,5 +170,7 @@ replace the check of each new dependency, and the reverse.
 - logic sits in a layer the project keeps free of that kind of logic;
 - an existing concept gets a second home or a second name;
 - a contract with live consumers breaks and nothing says what happens to them;
+- the change adds a member to a closed set, and a place that chooses by the set gives it an empty or a
+  wrong result;
 - a new pattern appears beside an existing one for the same job, and the owner has not decided on it;
 - a condition marked "Blocks" for this inspector in `code-principles.md` is met.
