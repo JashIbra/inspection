@@ -1,0 +1,19 @@
+{
+  "name": "inspection-marketplace",
+  "owner": {
+    "name": "IbrahimDekkush",
+    "url": "https://github.com/JashIbra"
+  },
+  "plugins": [
+    {
+      "name": "inspection",
+      "source": "./plugins/inspection",
+      "description": "A panel of inspectors for a plan or a code review: architecture, design, security, cross-platform, migration and data, races, tests. Each judges by rules taken from the project's own code and gives a stamp tied to what was inspected.",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "A Claude Code skill that studies a project, turns its sound practice into rulebooks, and seats a panel of inspectors on every plan and every finished change.",
+    "version": "1.0.0"
+  }
+}

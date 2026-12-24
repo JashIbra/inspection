@@ -1,0 +1,132 @@
+# Setup: founding the inspection in a project
+
+Setup answers two questions for each inspector: how is this side of the project actually built, and is that
+sound? What is sound becomes a rule. What is harmful becomes a rule against repeating it. What is neither goes
+to the owner. The result is the charter, one rulebook per inspector, and the inspector agents.
+
+The rulebooks written here are applied at every later sitting, so a mistake in them repeats every time. Spend
+the care here: use the most capable model available for the survey and for the checking in step 4.
+
+If `.claude/inspection/charter.md` already exists, this is a re-survey: keep every entry under "Owner's
+decisions" and every rule id, survey again, and show the user what changed (rules added, retired, reworded).
+A rule that no longer holds is marked retired with the date, never deleted or renumbered.
+
+## 1. Map the project
+
+Before any inspector is seated, find out and write down:
+
+- **Parts.** The separately built or deployed pieces (a server, a client app, an admin panel, a library), the
+  path of each, what it is for, its stack.
+- **For each part:** whether it has a user interface, which platforms it ships to, whether it keeps data
+  across releases, how it runs work concurrently.
+- **Where rules are already written:** instruction files for assistants (`CLAUDE.md`, `AGENTS.md`), project
+  skills, READMEs, documents, linter and formatter configuration, guard and architecture tests, CI.
+- **How a change is checked:** the base branch, and the commands that build, test and lint each part.
+- **Sibling repositories** that hold the rest of the product, if any.
+
+## 2. Seat the inspectors
+
+For each part, go through the seven duties files and decide by each one's "Sits when" whether that inspector
+applies. Tell the user the result in one line per inspector: seated for which parts, and the evidence. Name
+the inspectors that were not seated and why. Ask the user only when the evidence contradicts itself.
+
+## 3. Survey
+
+Launch one surveyor per seated inspector, all in one message so they run in parallel. In a large project with
+very different parts, launch one per inspector per part. A surveyor is a read-only agent; give it:
+
+- the absolute path of its duties file, with the instruction to work through "Survey" and to weigh what it
+  finds against "Yardstick";
+- the map from step 1, including where rules are already written, so that it reads those first;
+- the report it must return (below).
+
+Do not tell a surveyor what you expect it to find.
+
+**The surveyor's report.** For each practice it observes:
+
+- the practice, in one sentence;
+- evidence: at least three places as `path:line`, and a count, "holds in N of the M places looked at";
+- the places that break it;
+- whether it is already written down, and where; whether a machine enforces it, and which test or lint rule;
+- the assessment against the yardstick: **sound**; **harmful** (with what concretely goes wrong because of it);
+  or **contested** (two ways are both in wide use: the counts of each);
+- a suggested wording for the rule.
+
+And two lists: yardstick points on which the project has no practice at all, and an overall assessment of this
+side of the project in three to five lines, with its strongest points and its heaviest debts.
+
+A practice counts as the project's way when it holds in the clear majority of the places where it could apply.
+The count is what separates a convention from a coincidence, so a report without counts is sent back.
+
+## 4. Check what came back
+
+A surveyor can misread code, and a wrong rule is worse than a missing one.
+
+- For every proposed rule, open at least two of the cited places yourself. For every practice judged harmful,
+  open all the cited places, and follow the harm it claims. Drop what does not hold.
+- Where two surveyors report the same practice, give it to the inspector whose mandate it falls under.
+- Where a surveyor restated a rule that is already written, replace the restatement with a reference.
+
+## 5. Sort into groups
+
+- **Adopted.** The project's way, and sound, or a matter of taste where consistency decides. It becomes a
+  rule. A change that breaks it is refused.
+- **Do not repeat.** Widespread, and harmful. The rule states what new code does instead. The existing places
+  are listed as known debt: they are not fixed in passing during unrelated work, and they are not held against
+  a change that leaves them alone. A change that copies or extends the habit is refused.
+- **Owner decides.** Two ways compete; or the project departs from the yardstick and changing course would be
+  costly; or the answer needs knowledge of the product.
+- **No precedent yet.** The project has nothing on this point. The inspector applies its general duties, and
+  the first good solution becomes the precedent.
+
+Keep each rulebook to the rules an inspector needs in order to decide, usually ten to thirty. General practice
+already stands in the duties file and is not copied into the rulebook; a rulebook holds what is particular to
+this project.
+
+## 6. Put the open questions to the owner
+
+All at once, each as a short choice: the two ways, the count of each in the code, what each costs, and your
+recommendation. Write every answer into the rulebook under "Owner's decisions" with the date. Questions left
+unanswered stay under "Open questions", and until they are decided an inspector may raise them only as
+remarks.
+
+## 7. Write the files
+
+From `templates/`:
+
+- `.claude/inspection/charter.md` from `charter.md`;
+- `.claude/inspection/rules/<key>.md` from `rulebook.md`, one per seated inspector;
+- `.claude/agents/inspector-<key>.md` from `agent.md`, one per seated inspector.
+
+Write a rule as one sentence that can be checked against a change, then why it exists, then where the code
+shows it. Give each rule an id (`ARCH-1`, `SEC-4`); ids never change.
+
+In the agent template, `{model}` is `inherit` by default, so that an inspector runs on the session's model.
+`{effort_line}` is the line `effort: high` for the inspectors of security, of migration and data, and of
+races, because their defects are the costliest to miss; for the others the line is removed. Use what the user
+asks for instead when they name models or effort, and write the choice into the charter under "Models".
+
+Write the rulebooks and the charter in the language the project's own documents use.
+
+Check whether git ignores `.claude/inspection/` and `.claude/agents/` in this repository and tell the user:
+ignored files stay on this machine, tracked ones are shared with the team. Do not force-add an ignored path
+and do not change the ignore rules; that choice is the owner's.
+
+## 8. Try the rulebooks once
+
+Hold a review sitting (see `sitting.md`) on the latest change merged into the base branch. The purpose is to
+test the rulebooks, not that change: a rule by which an inspector could not decide is too vague and gets
+reworded; a rule that fires on sound code is wrong and gets fixed or dropped. Tell the user that this was a
+trial. Skip this step when the user asked to keep the cost down, and say that it was skipped.
+
+## 9. Report
+
+Short, in the user's language:
+
+- the verdict on the project, one line per inspector: sound, sound with debts (the heaviest one named), or
+  unsound in a named respect;
+- how many rules were adopted, how many habits are marked "do not repeat", how many questions wait for the
+  owner;
+- where the files are, and whether git tracks them.
+
+The detail is in the rulebooks. Fixing the debts is separate work, started only when the owner asks.
