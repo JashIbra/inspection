@@ -37,6 +37,10 @@ One question has one owner. Where two mandates meet in this project:
 - Lint: `{command}`
 - Automatic run: {which checks a machine runs by itself, and for which branches}
 
+## Other review procedures
+
+- {the procedure} — {how the inspection stands beside it: instead of it, before it, or feeding it.}
+
 ## Sibling repositories
 
 - `{path or address}` — {what part of the product it holds; whether the inspection is set up there.}

@@ -23,6 +23,16 @@ Before any inspector is seated, find out and write down:
   skills, READMEs, documents, linter and formatter configuration, guard and architecture tests, CI.
 - **How a change is checked:** the base branch, and the commands that build, test and lint each part.
 - **Sibling repositories** that hold the rest of the product, if any.
+- **Other review procedures** the project already has (a review skill, a checklist, a bot), so that the
+  charter can say how the inspection stands beside each: instead of it, before it, or feeding it.
+
+Survey the code as it is checked out and never switch branches for it. Write the branch and the commit into
+the charter; when that branch is not the base branch, say so there, because some cited code is not merged
+yet.
+
+A run that another session or a schedule started has nobody to ask. Wherever a step below says to ask or to
+tell the user, such a run decides by the evidence, writes what it would have asked under "Open questions",
+and puts it in the final report to whoever started it.
 
 ## 2. Seat the inspectors
 
@@ -147,7 +157,8 @@ more field after the stamp, "Rulebook trouble": the rules by which the inspector
 rules that fired on code it judges sound. The purpose is to
 test the rulebooks, not that change: a rule by which an inspector could not decide is too vague and gets
 reworded; a rule that fires on sound code is wrong and gets fixed or dropped. Tell the user that this was a
-trial. Skip this step when the user asked to keep the cost down, and say that it was skipped.
+trial. Skip this step when the user asked to keep the cost down, when nobody is there to read its result, or when
+the base branch has no merged change yet, and say that it was skipped and why.
 
 ## 9. Report
 
