@@ -116,13 +116,19 @@ asks for instead when they name models or effort, and write the choice into the 
 
 Write the rulebooks and the charter in the language the project's own documents use.
 
+The session that writes the agent files may not get the new agent types until it is started again; a sitting
+held in the same session uses the fallback described in `sitting.md`.
+
 Check whether git ignores `.claude/inspection/` and `.claude/agents/` in this repository and tell the user:
 ignored files stay on this machine, tracked ones are shared with the team. Do not force-add an ignored path
 and do not change the ignore rules; that choice is the owner's.
 
 ## 8. Try the rulebooks once
 
-Hold a review sitting (see `sitting.md`) on the latest change merged into the base branch. The purpose is to
+Hold a review sitting (see `sitting.md`) on the latest change merged into the base branch: the subject is
+its merge commit against that commit's first parent, read at the merged state. In each brief ask for one
+more field after the stamp, "Rulebook trouble": the rules by which the inspector could not decide, and the
+rules that fired on code it judges sound. The purpose is to
 test the rulebooks, not that change: a rule by which an inspector could not decide is too vague and gets
 reworded; a rule that fires on sound code is wrong and gets fixed or dropped. Tell the user that this was a
 trial. Skip this step when the user asked to keep the cost down, and say that it was skipped.
