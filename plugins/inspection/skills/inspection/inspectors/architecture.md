@@ -21,11 +21,15 @@ Always. Every change has a structure, even a small one.
 
 - **Parts and layers.** Which modules, projects or packages exist, what each is for, and which may depend on
   which. Build the real dependency graph from imports and build files, then compare it with what the README or
-  the rules say. Note every edge that goes against the declared direction, and every cycle.
+  the rules say. Where nothing but a test or a comment declares the layers, that is the declaration, and the
+  survey says a written map is missing. Note every edge that goes against the declared direction, and every
+  cycle. The test project is a part too: note what it reaches into.
 - **The path of one action.** Trace three unrelated features from the entry point (a request, a tap) to storage
   and back. Write down the kinds of classes each one passes through and where the three paths agree.
 - **Where each kind of decision lives:** business rules, validation, mapping between wire, domain and storage
-  shapes, error translation, transactions, caching, navigation, dependency wiring.
+  shapes, error translation, transactions, caching, dependency wiring, checks of who may act on what (their
+  place is this inspector's, their correctness the inspector of security's), and navigation where the part
+  has screens.
 - **Models.** Whether wire, domain and storage shapes are separate types or one shared type, and where the
   mapping between them sits.
 - **Failure.** Exceptions or result types, how an error reaches the person, what is logged, whether impossible
@@ -34,13 +38,17 @@ Always. Every change has a structure, even a small one.
 - **Vocabulary.** The words the product uses for its concepts, whether one concept keeps one word across the
   code, and how classes are named by role.
 - **Contracts with separately released code.** Versioning, how older consumers keep working, how refusals and
-  errors are shaped.
+  errors are shaped. When the consumer's repository is at hand, read what it really depends on; otherwise
+  work from what this repository records about released consumers, and say so.
 - **Configuration**, environments and feature flags.
 - **Structural cost.** Queries or network calls in loops, unbounded loads, missing pagination, work on the
-  request path that belongs in the background.
+  request path that belongs in the background. A search cannot tell a loop over two items from a loop over a
+  table: give the count as an upper bound and open at least five cases by hand. State that silently assumes
+  one running instance (a cache, a registry in memory) is passed to the inspector of races.
 - **Near-duplicates.** Types, methods or layers that answer the same question and differ by a filter, a result
   shape or a synonym in the name.
-- **What a machine already enforces:** architecture tests, module boundaries in the build, lint rules.
+- **What a machine already enforces:** architecture tests, module boundaries in the build, lint rules, and
+  whether that machine runs by itself for the branch where work lands or only when a person starts it.
 
 ## Yardstick
 
