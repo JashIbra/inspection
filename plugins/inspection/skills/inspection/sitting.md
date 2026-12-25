@@ -37,6 +37,12 @@ security, and the report tells the user that the charter does not cover it. For 
 has that you leave out, write one line why; that line goes in the record, so that an absent stamp is a
 stated decision and not a silence.
 
+**The mockups come before the seats.** When the subject has screens, gather the link to the mockup of each
+one from the plan, the task and the user's words. For a screen that has none, ask the user before anybody
+is seated: the link to its frame, or the word that the screen has no mockup, or that a mockup exists only
+as pictures and there is no link. The answer goes into the brief of the inspector of design as it was
+given. An inspector that is left to find out for itself judges by what lies on the disk.
+
 ## 3. Brief them
 
 Launch all seated inspectors in one message, so that they run in parallel and none sees another's findings.
@@ -49,6 +55,12 @@ where the launcher allows it. If this session cannot launch agents at all, take 
 turn yourself: read its agent file, its rulebook and its duties, write its stamp before you open the next
 one's files, and say in the report that one reader held every seat.
 
+The inspector of design opens the mockup itself, so it needs the tools the charter names under "Design
+source". An agent file written or changed during this session may take effect only in a new one: before
+the launch, see that the agent this session offers really lists those tools. If it does not, launch a general
+agent with the order to read the agent file, as above. If this session cannot reach the design source at
+all, say so to the user before the sitting starts, with the way to connect it.
+
 Each brief holds:
 
 - the kind of sitting: plan or review;
@@ -59,6 +71,10 @@ Each brief holds:
   evidence of a run;
 - absolute paths to the charter, to the inspector's rulebook, to its duties file in this skill, and to
   `inspectors/code-principles.md`;
+- for the inspector of design: every link to a mockup of a screen the subject touches, each beside the
+  screen it belongs to; "no mockup" for a screen that has none; and, only when the user has said so, "the
+  user has no link" with the pictures to judge by. The chair hands over the links and does not retell the
+  mockup;
 - the form of the stamp with the rules under it: section 4 of this file, pasted or given by its path.
 
 Do not put your own opinion of the subject in a brief. An inspector who is handed a conclusion tends to return
@@ -96,6 +112,20 @@ For another inspector:
   <one line each: something seen outside this mandate, and whose it is>
 Not covered:
   <what could not be checked, and why>
+```
+
+The inspector of design returns this in place of the stamp when a screen of the subject has no link to its
+frame, or the design tool does not open (its duties file, "At a plan"):
+
+```
+REQUEST
+Inspector: design
+Sitting: plan | review
+Screens that need a link to their frame:
+  1. <the screen> — <what was given for it: nothing, a picture, a link that did not open and what the tool
+     answered>
+Why a picture is not enough: <what of these screens a picture does not show>
+How to give it: <copy the link to the frame in the design tool; or connect the design tool to the session>
 ```
 
 **REFUSED** when there is at least one blocking finding. A finding is blocking when the subject breaks an
@@ -160,6 +190,15 @@ stamp.
   again and record the first stamp as dropped.
 - A stamp of the inspector of design that approves a subject with sibling screens and carries no table of
   the actions goes back to that inspector for the table.
+- A stamp of the inspector of design on a subject with mockups that names no frame by its id under
+  "Checked" was given on words about the mockup: it goes back to that inspector with the links. So does a
+  stamp that judged a frame by a picture while a link was given, or while the brief did not say that the
+  user has no link.
+- A request from the inspector of design in place of a stamp is passed to the user as it stands, and the
+  sitting waits for the answer: it has no verdict yet. A link, or the design tool connected: seat the
+  inspector again. "There is no link": write those words into the brief, with the pictures the user points
+  to, and seat it again; it then judges by the pictures. In a run with nobody to ask, the request goes
+  into the report, and the sitting ends without a stamp of design and without the verdict "passed".
 - Where two inspectors report one defect, keep it with the one whose mandate it falls under, by the borders
   written in the charter. If an adopted rule of either makes it blocking, it blocks.
 - Pass each "For another inspector" line to that inspector if it was seated and has not reported the same.

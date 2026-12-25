@@ -184,6 +184,35 @@ races, because their defects are the costliest to miss; for the others the line 
 asks for instead when they name models or effort, and write the choice into the charter under "Models". A
 wish to keep the cost of one run down sets the model of that run's agents, not the `{model}` of the files.
 
+`{more_tools}` and `{mockup_step}` are removed, the second with its empty line, for every inspector but the
+inspector of design, and for it too when the mockups are files of the repository, which it reads as any
+file. When the design source is opened through a connector, a design tool this session reaches by tools of
+its own:
+
+- `{more_tools}` is a comma and the connector's tools that only read: the one that lists the frames of a
+  file, the one that returns a frame as values, the one that shows a frame as a picture, and any call the
+  connector asks for before a read. Take the names from this session's own list of tools, spelled as they
+  are there. No tool that writes to the design file. The names can differ in another person's session,
+  so a tracked agent file may need this line changed there: say so in the charter.
+- `{mockup_step}` is point 4 of "Before you judge":
+
+  ```
+  4. The mockup, before you read what the subject says about it. Your duties file tells under "At a plan"
+     what each case asks of you; this is how it is done here.
+     - There is a link: open it yourself: {which tool lists the frames, which reads one frame, and in which
+       order; the limit of calls, and what to do when a call is refused for the limit}. Pictures from the
+       disk or from the brief are not used.
+     - A screen has no link, or the design tool does not open: do not go on with what you have. Return the
+       request in place of the stamp: {how a link to a frame is copied in this design tool, and how the
+       tool is connected to a session}.
+     - The brief says that the user has no link: judge by the pictures, and say so in the stamp.
+  ```
+
+Write into the charter, under "Design source", where the mockups live and by what a session opens them.
+When the project keeps its mockups in a design tool and this session has nothing to open them with, tell
+the user at once, with the way to connect it: until then the inspector of design asks for it at every
+sitting.
+
 Write the rulebooks and the charter in the language the project's own documents use.
 
 The session that writes the agent files may not get the new agent types until it is started again; a sitting

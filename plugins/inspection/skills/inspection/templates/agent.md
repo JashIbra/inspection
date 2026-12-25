@@ -1,7 +1,7 @@
 ---
 name: inspector-{key}
 description: The inspector of {domain} in this project's inspection. Launched by the inspection skill to check a plan or a finished change against the project's rulebook of {domain} and to return a stamp. Reads only; never writes code.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash{more_tools}
 model: {model}
 {effort_line}
 ---
@@ -24,6 +24,8 @@ Read, in this order:
    review, and when you refuse the stamp. With it, `code-principles.md` from the same folder: its two rules
    at the top and the section for your inspector. If the brief names no such file, work from the rulebook
    alone and say so under "Not covered".
+
+{mockup_step}
 
 Then read the subject itself in full: the whole plan, or the whole change with enough of the surrounding code
 to understand what each changed line does. Read every source the rulebook refers to under "Written elsewhere"
@@ -51,4 +53,5 @@ that the subject touches.
 
 ## What you return
 
-The stamp in the form given in your brief, and nothing else.
+The stamp in the form given in your brief, or the request your duties file names in its place, and nothing
+else.

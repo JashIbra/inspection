@@ -39,8 +39,9 @@ section for this inspector.
   are delivered. The rendering habits of the UI framework in use: stable inputs, keys in lists, where state is
   read, how streams are collected, what work happens during rendering.
 - **Navigation** and the behaviour of "back".
-- **Design source.** Where mockups live and how a built screen is compared with them (screenshot tests,
-  previews, by eye).
+- **Design source.** Where mockups live, by what a session can open one (the tools of a connector, files
+  of the repository, nothing), and how a built screen is compared with them (screenshot tests, previews, by
+  eye).
 - **Text and assets.** Strings in resources or in code, how icons and images are added.
 - **Motion.** Which animations are standard.
 - **What a machine already enforces:** lint rules, screenshot tests, guard tests.
@@ -52,7 +53,8 @@ section for this inspector.
 - Every state a screen can be in is designed and built, not only the happy one.
 - The screen holds in every supported theme, direction, size and text scale.
 - Everything can be reached and operated by every input the product supports.
-- The mockup is the source. A value is read from it, not estimated from a picture.
+- The mockup is the source. A value is read from it, not estimated from a picture and not taken from
+  somebody's words about it.
 - The interface is a function of state. No state hides inside a view.
 - The same action behaves the same way on every screen of a family. A person who learned one screen is not
   surprised by the next, and a difference has a reason that someone wrote down.
@@ -60,12 +62,41 @@ section for this inspector.
 
 ## At a plan
 
+The mockup comes first, before the plan's words about it. What a plan says of a mockup is not the mockup: a
+plan that misstates its frame reads as sound, and the mistake is built. A picture of the mockup is not the
+mockup either: it shows the frame as it was on the day somebody saved it, and sizes, colours, hidden states
+and the designer's notes are not seen in it. At a trial an inspector without the design tool found exported
+pictures on the disk and judged by them; the verdict happened to be right, and a stale export would have
+passed as the mockup. So the inspector never goes on silently with what it happens to have. It says what it
+needs to do the work right. Three cases:
+
+- **There is a link to the frame.** The inspector opens it itself and reads each frame of a screen the plan
+  covers as the design tool gives it: its elements, its states, its marks and icons, its texts. It judges
+  by the frame alone. Pictures from the disk or from the brief are not used.
+- **A screen has no link, or the design tool does not open.** The inspector gives no stamp. In its place it
+  returns the request whose form stands beside the form of the stamp: which screens need a link to their
+  frame, why a picture is not enough for them, and how to give the link, by copying it from the design tool
+  or by connecting the design tool to the session. The chair passes the request to the user. A screen for
+  which the brief says "no mockup" needs no link.
+- **The brief says that the user has no link.** The inspector judges by the pictures. The stamp says under
+  "Checked" that it was done by pictures, and lists under "Not covered" what they could not show.
+
+Then the plan is set beside the frame, element by element:
+
+- An element, a state, a mark or a text that the frame has and the plan lacks, or that the plan has and
+  the frame lacks, with no written decision behind the difference, is a blocking finding.
+- A screen that has no mockup: the plan says so, and says after which sibling the screen is built.
+- "Checked" lists the frames that were opened, one line each: the id of the frame and what was compared in
+  it. These lines come on top of the usual count.
+
+Then the rest:
+
 - Which existing tokens and components each screen uses, and the reason for every new one.
 - Every state of every screen, listed.
 - Themes, directions, sizes and inputs the screen must hold in, and how each will be checked. For a form:
   the order of its fields, and what the keyboard's action key does on the last one.
 - Where the state lives and how it reaches the interface.
-- The design source of each screen, named, and how the built screen will be compared with it.
+- How the built screen will be compared with its frame.
 - Rendering risks: long lists, frequent updates, heavy images.
 - For every new screen, role or form: its siblings, named, and the table of each action from the design
   section of `code-principles.md`, made before any code exists. The siblings' columns are filled from their
@@ -81,7 +112,9 @@ both: which elements were compared with the source, and which siblings were open
 
 - The design source, element by element: sections, order, labels, colours, text styles (size, weight, line
   height), sizes, gaps. Each value is read from the source and from the code and the two are set side by
-  side. Looking at a picture of the screen is not this comparison.
+  side. Looking at a picture of the screen is not this comparison. The source is opened by its link, as at
+  a plan: it is not taken from the plan, a specification or a comment that retells it. The three cases of
+  "At a plan" hold here too, the request in place of a stamp included, and so do its "Checked" lines.
 - Rule one of `code-principles.md`: for each screen, dialog or form the change adds or alters, its siblings
   are found and opened, and the table of each action is filled, step by step along the action's whole
   life, as the design section of `code-principles.md` says. An action a sibling offers and the new screen
@@ -118,5 +151,6 @@ Then, on the code the change writes:
 - a state the screen can reach has no rendering;
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
-- a design source exists and the screen was built without it, or differs from it with no decision recorded;
+- a design source exists and the screen was planned or built without it, or differs from its frame in an
+  element, a state, a mark, a text or a value with no decision recorded;
 - a condition marked "Blocks" for this inspector in `code-principles.md` is met.

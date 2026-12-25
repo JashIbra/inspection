@@ -37,6 +37,12 @@ One question has one owner. Where two mandates meet in this project:
 - Lint: `{command}`
 - Automatic run: {which checks a machine runs by itself, and for which branches}
 
+## Design source
+
+{Where the mockups live, and by what a session opens one: the connector and its tools that read, files of
+the repository, or "nothing a session can open". Remove the section when the project has no inspector of
+design.}
+
 ## Other review procedures
 
 - {the procedure} — {how the inspection stands beside it: instead of it, before it, or feeding it.}
