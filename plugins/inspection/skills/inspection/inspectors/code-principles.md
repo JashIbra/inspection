@@ -84,7 +84,8 @@ Every inspector applies it, and it has three cases.
    file. What the chair does with the note, at a review and at a plan, is in `sitting.md`, section 9.
 3. **A defect in behaviour, in old code**: a wrong answer, a lost write, a missing check. It gets no `TODO`. It
    goes under "Defects seen nearby", and the chair reports it to the user with the question whether to record
-   it as a task. It is not fixed silently inside an unrelated change.
+   it as a task. It is not fixed silently inside an unrelated change. An entry names the harm to a person;
+   what has none is not a defect (`sitting.md`, section 4).
 
 At most five entries under "Debt seen nearby" in one stamp: the ones nearest to the change.
 

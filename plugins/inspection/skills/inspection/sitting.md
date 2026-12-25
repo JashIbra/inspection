@@ -91,7 +91,7 @@ Debt seen nearby:
   1. <where: path:line>
      Note to leave: TODO: <what is wrong>. Also in: <the other places>. Should become: <one line>.
 Defects seen nearby:
-  1. <where: path:line> — <who does what, and what wrong thing happens>
+  1. <where: path:line> — <who does what, and what harm comes of it to whom>
 For another inspector:
   <one line each: something seen outside this mandate, and whose it is>
 Not covered:
@@ -136,9 +136,15 @@ nearest to the subject.
 
 **Defects seen nearby** holds wrong behaviour found in old code while reading: a wrong answer, a lost
 write, a missing check. It never blocks either, and it is never left as a note in the code. Each entry goes
-to the user as a question, so only a defect whose trigger the inspector has shown in the code is listed; one
-that hangs on something not verified (what another system sends, a state nobody was seen to reach) is one
-line under "Not covered".
+to the user as a question, so it says who does what and what harm comes of it to which person. "The server
+does not check X" with no harm named is not a defect: before writing it, ask what the value is for and
+whether a person may rightly give a different one. What a person states about themselves so that they can
+be answered (a name to be called by, an address for the reply) is theirs to state. That it could be
+somebody else's is true of every such field, and it is no defect while the server gives nothing and changes
+nothing on the strength of it. A missing check through which a person reads or changes what belongs to
+somebody else has its harm and is listed with it. Only a defect whose trigger the inspector has shown in
+the code is listed; one that hangs on something not verified (what another system sends, a state nobody was
+seen to reach) is one line under "Not covered".
 
 **Not covered** is filled in honestly. A stamp that claims more than was checked is worth less than no
 stamp.
@@ -159,7 +165,9 @@ stamp.
 - Pass each "For another inspector" line to that inspector if it was seated and has not reported the same.
   If it was not seated, seat it now for that point.
 - Open the place of every entry under "Debt seen nearby" and "Defects seen nearby" as well, and merge the
-  entries that several inspectors gave for one place.
+  entries that several inspectors gave for one place. A defect goes to the user only with its harm: who
+  does what, and what a person loses by it. Where the entry names none and the place shows none, drop it
+  and keep the reason in the record.
 
 ## 6. Verdict of the sitting
 
