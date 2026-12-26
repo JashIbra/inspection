@@ -128,7 +128,8 @@ Why a picture is not enough: <what of these screens a picture does not show>
 How to give it: <copy the link to the frame in the design tool; or connect the design tool to the session>
 ```
 
-**REFUSED** when there is at least one blocking finding. A finding is blocking when the subject breaks an
+**REFUSED** when there is at least one blocking finding. At the second sitting of a review fewer things block:
+section 9, "A review ends after two sittings". Otherwise a finding is blocking when the subject breaks an
 adopted rule, copies or extends a habit listed under "Do not repeat", or meets a line under "Refuses the
 stamp when" in the duties file. Three borders decide the cases that are argued most:
 
@@ -262,6 +263,24 @@ record: "carried from `<commit>`: nothing in its mandate changed since". When un
 touched, seat the inspector. The stamp of security is never carried. The one exception, for every inspector:
 a commit that changes only comments, such as the notes of "Debt seen nearby", touches no mandate and ends
 no stamp.
+
+**A review ends after two sittings.** A careful reader can always find one more thing, so without a limit the
+fixing never ends.
+
+- The first sitting reads the whole change, and everything it has to say is said there.
+- The second reads the fixes: whether each blocking finding is gone, and what the commits since the stamp
+  brought. The brief gives the inspector its own first stamp and says that this is the second sitting. Here
+  a finding blocks only when a blocking finding of the first sitting is still there, or when a person is
+  harmed: wrong or lost data, something of theirs shown to somebody else, a crash, an action that does not
+  work, a screen that differs from its mockup so that a person sees it. Anything else that is new, a broken
+  rule of the code or a missing test included, is a remark.
+- There is no third sitting. What the second one blocks is fixed, and the chair opens each place, sees that
+  the harm is gone and writes it into the record with the commit: the verdict is then "passed, last fixes
+  confirmed by the chair". A fix that does not hold goes back to be fixed, not to the inspectors.
+- The remarks of the second sitting are handed to the user as one list. They start no further round.
+
+The count starts again when the branch gets new work that is not a fix, or when the user asks for one more
+sitting in words. A merge of the base branch does not start it again.
 
 ## 10. What the sitting teaches the rulebooks
 

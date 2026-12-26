@@ -105,8 +105,9 @@ plan mode, and stop.
 5. **Inspectors read; they do not edit.** No inspector changes a file, the git state, or anything outside the
    repository.
 6. **A stamp is tied to what was inspected**, a commit or the text of a plan, and stops being valid when that
-   changes. Never tell the user a change "passed the inspection" on the strength of an older stamp. Two
-   things do not end a stamp: a commit that changes only comments, and the section "Inspection" that a
+   changes. Never tell the user a change "passed the inspection" on the strength of an older stamp; the one
+   exception is the end of a review, "A review ends after two sittings" in `sitting.md`. Two things do not
+   end a stamp: a commit that changes only comments, and the section "Inspection" that a
    sitting adds to a plan.
 7. **The owner decides disputes.** A decision is written into the rulebook with its date, so the same question
    is not raised at the next sitting.
