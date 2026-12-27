@@ -88,6 +88,8 @@ no rule covered becomes a rule.
 Or copy the three folders under `plugins/inspection/skills/` into `~/.claude/skills/`, all three: the skills
 `inspection-plan` and `inspection-review` read their files from the folder `inspection` beside them.
 
+If the skills are useful to you, a star on [the repository](https://github.com/JashIbra/inspection) helps others find them.
+
 ## Cost
 
 The founding reads the whole project with one agent per inspector and is the expensive step; run it on the most
