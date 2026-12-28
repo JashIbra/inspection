@@ -55,6 +55,10 @@ section for this inspector.
 - Everything can be reached and operated by every input the product supports.
 - The mockup is the source. A value is read from it, not estimated from a picture and not taken from
   somebody's words about it.
+- The mockup can be wrong, and the project's code can be right. A mockup is drawn with sample data: it shows one
+  short name, one small number, a list of four rows. Where the product already shows the same thing on another
+  screen in a way that holds for real data, that way wins over the letter of the frame. Every difference between
+  the frame and the product's practice ends in one of two words, with a reason: "fix the code" or "fix the mockup".
 - The interface is a function of state. No state hides inside a view.
 - The same action behaves the same way on every screen of a family. A person who learned one screen is not
   surprised by the next, and a difference has a reason that someone wrote down.
@@ -86,6 +90,11 @@ Then the plan is set beside the frame, element by element:
 - An element, a state, a mark or a text that the frame has and the plan lacks, or that the plan has and
   the frame lacks, with no written decision behind the difference, is a blocking finding.
 - A screen that has no mockup: the plan says so, and says after which sibling the screen is built.
+- Every value the frame shows (a duration, a number, a date, a name, a count) is traced to the place where the
+  product already shows the same value, and the formatter used there is named. Then the frame's form is tried
+  with the largest and the smallest value the data can hold: "120 min" reads well, "1992 min" does not. A plan that
+  copies the form of a sample while the product has a formatter for the value is a blocking finding, even when
+  the plan matches the frame to the letter.
 - "Checked" lists the frames that were opened, one line each: the id of the frame and what was compared in
   it. These lines come on top of the usual count.
 
@@ -125,6 +134,9 @@ Then, on the code the change writes:
 
 - A hard-coded colour, size, spacing or string where a token or a resource exists.
 - A copy of a shared component.
+- A value shown in another form than the same value has elsewhere in the product, or in a form that falls apart
+  on real data, though the frame draws it so. The plan or a specification having said it is no excuse: they may
+  have copied the sample.
 - A state with no rendering.
 - An element that disappears or glares in another theme: a border equal to the background, a light fill, a
   fixed tint on an icon, an image without a background.
@@ -148,6 +160,7 @@ Then, on the code the change writes:
 
 - a visual value is hard-coded where the design system has a token for it;
 - a new component duplicates a shared one;
+- a value is shown in a form of its own though the product already has a formatter for it, unless the owner decided so;
 - a state the screen can reach has no rendering;
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
