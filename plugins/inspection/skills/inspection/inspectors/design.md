@@ -101,7 +101,15 @@ Then the plan is set beside the frame, element by element:
 Then the rest:
 
 - Which existing tokens and components each screen uses, and the reason for every new one.
-- Every state of every screen, listed.
+- Every state of every screen, listed, and with them what happens BETWEEN the frames. A frame is a still picture;
+  the person sees the movement, and the one who writes the code gets no answer to it from the design. For
+  every part that stays in place, moves, opens, closes, overlaps another or is replaced by another, the
+  inspector walks the movement from its beginning to its end and back, and writes down the corner cases:
+  what the part belongs to, and what makes it leave; what is seen halfway, when two parts meet or one is cut
+  by the other's edge; what shape and what background shows at corners and in gaps while they pass; what
+  stands there when the content under it is empty, one row long or longer than the screen. The stamp carries
+  this list under "Checked", and the plan answers each line. A movement the frame implies and the plan
+  leaves to the coder is a blocking finding.
 - Themes, directions, sizes and inputs the screen must hold in, and how each will be checked. For a form:
   the order of its fields, and what the keyboard's action key does on the last one.
 - Where the state lives and how it reaches the interface.
@@ -138,6 +146,10 @@ Then, on the code the change writes:
   on real data, though the frame draws it so. The plan or a specification having said it is no excuse: they may
   have copied the sample.
 - A state with no rendering.
+- The corner cases of movement from "At a plan", walked again on the code: at every position between two
+  resting ones, is what is seen right? Renders of the resting positions do not show it. Proof is a series of
+  renders in small steps, or a test that checks each step. Code that guesses from offsets which part is
+  above and swaps texts or shapes at a threshold is where such a movement breaks.
 - An element that disappears or glares in another theme: a border equal to the background, a light fill, a
   fixed tint on an icon, an image without a background.
 - A layout that breaks in the other text direction, at a larger text scale or at another size.
