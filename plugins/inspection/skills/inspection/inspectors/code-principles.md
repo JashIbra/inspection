@@ -64,6 +64,15 @@ Who owns what:
   seam as its siblings (cross-platform); a new migration is written and tested as its siblings are (migration
   and data). A difference found this way is judged by that inspector's own rules.
 
+**What a person is told.** A plan or a change that begins to tell somebody things (a new role, a new recipient, a new
+channel) is not judged by the messages it lists: the list holds what the mockup showed or the author remembered. Start
+from the events. Write down everything that can happen to what this person follows: its states and every passage
+between them, who acts on it, its beginning and its end; and every message the product already sends to anybody about
+the same thing. Beside each event stands the decision: told at once, only seen on the screen, or not told, with the
+reason. An event that changes what the person can do or expects, and has no decision, is a finding; at a plan it goes to
+the owner as a question. The list goes into the stamp. It is owned by the inspector of design, and by the inspector of
+architecture where no inspector of design sits.
+
 **The test of a true duplicate.** Two pieces of code are one logic when a change of the rule tomorrow would
 have to be made in both. They are united. Two pieces that only look alike today, and would change for
 different reasons, stay apart, and no finding is written about them. Uniting things that merely resemble each
