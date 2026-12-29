@@ -128,8 +128,12 @@ source says how the screen looks, the siblings say how it behaves. The "Checked"
 both: which elements were compared with the source, and which siblings were opened.
 
 - The design source, element by element: sections, order, labels, colours, text styles (size, weight, line
-  height), sizes, gaps. Each value is read from the source and from the code and the two are set side by
-  side. Looking at a picture of the screen is not this comparison. The source is opened by its link, as at
+  height), sizes, line thickness, gaps. Each value is read from the source and from the code and the two are
+  set side by side. A value the code does not state is a value too: where a shared component is called, its
+  signature is opened, and each default that is seen (the thickness of a line, an inner space, the size of an
+  icon) is compared like the rest, above all a default that stays the same while the call gives a size of its
+  own. A loading, empty or failed state is a frame like any other, and one whose frame was not opened stands
+  under "Not covered". Looking at a picture of the screen is not this comparison. The source is opened by its link, as at
   a plan: it is not taken from the plan, a specification or a comment that retells it. The three cases of
   "At a plan" hold here too, the request in place of a stamp included, and so do its "Checked" lines.
 - Rule one of `code-principles.md`: for each screen, dialog or form the change adds or alters, its siblings
