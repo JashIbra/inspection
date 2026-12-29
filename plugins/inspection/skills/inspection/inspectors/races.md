@@ -10,7 +10,7 @@ for.
   requests or several processes on one record or one file. A part of static text or layout has none.
 - At a sitting: the subject touches code where that can happen: shared mutable state, asynchronous work,
   start, stop and cancel, retries, timers, callbacks from another thread, concurrent requests on one
-  record, background jobs, several instances of a service. In practice that is most changes with
+  record, a screen or a cache kept fresh by signals, background jobs, several instances of a service. In practice that is most changes with
   behaviour; a change of text or of static layout does not call this inspector.
 
 ## Leaves to the other inspectors
@@ -64,6 +64,8 @@ section for this inspector.
   thread held by waiting synchronously on asynchronous work.
 - Retries are bounded and back off.
 - Correctness does not depend on timing or on a sleep.
+- What is shown or kept as a copy (an open screen, a cache, a count) follows every change of everything it is made
+  from, not only the changes the feature's author thought of.
 - The project's chosen concurrency tools are used, not hand-made primitives beside them.
 - An assumption that only one instance runs is written down where it is made.
 
@@ -74,6 +76,7 @@ section for this inspector.
 - What two people, two taps or two instances doing the same thing at once produce.
 - What a retry produces.
 - Every assumption about order.
+- For each screen or copy the feature keeps fresh by a signal: the table of the review list below, filled from the plan.
 - What is cancelled when the screen, the session or the request dies.
 
 ## At a review
@@ -93,6 +96,16 @@ Look for each class of defect:
 - state that silently assumes a single instance;
 - a transaction that covers too little, or holds too much for too long.
 
+**A signal that says "read again" is checked from the side of the reader.** It covers a push, a socket message, an
+event, an observer, the clearing of a cache. The places that send it show only what its author remembered, so they
+are not the starting point. Open the code that answers the reader and list every input of that answer: each stored
+value, and each setting, calendar, status, time zone, right or link that the answer is computed from, also those read
+through a helper. For every input find, by a search over the whole code, all places that write it, those the change did
+not touch and those of other roles included. The table input → who writes it → where the signal goes out stands in the
+stamp. A writer without a signal is a finding: the person keeps looking at the old value. A slower regular reading
+softens the harm, and the finding says for how long the old value stays; it does not make the gap right, unless
+the change says in writing that this input may lag.
+
 A test that fails once in a while is a race until it is shown not to be: when the change or its evidence
 mentions one, look for the order of events behind it.
 
@@ -111,4 +124,6 @@ sent, a decision now made.
 - started work has no owner or nobody stops it;
 - shared mutable state has no protection;
 - a primitive the project bans is used;
-- check-then-act on shared rows has nothing that makes it atomic.
+- check-then-act on shared rows has nothing that makes it atomic;
+- an input of what a person is looking at changes in a place that sends no signal, and nothing in writing allows it
+  to lag.
