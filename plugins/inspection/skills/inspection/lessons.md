@@ -1,8 +1,10 @@
 # When the inspection missed something
 
-A defect that passed a sitting and came up later, found by the owner, a tester or another session, is a miss.
-The session that learns of a miss takes it apart at once, without being asked. A miss that is only fixed will
-be missed again in the next change of the same kind.
+A defect that passed a sitting and came up later is a miss, whoever found it: the owner, a tester, another
+session, the chair itself, or an inspector at a later sitting that read the same place before. The session
+that learns of a miss takes it apart at once, without being asked and without waiting for the owner to notice
+it, and tells the owner in one line afterwards what was missed and what was changed. A miss that is only fixed
+will be missed again in the next change of the same kind.
 
 ## 1. Find out why it was not seen
 
