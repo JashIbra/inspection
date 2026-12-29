@@ -66,6 +66,8 @@ else in it is this inspector's.
   the migration.
 - A migration that was applied anywhere outside its author's machine is never deleted, renumbered or edited.
 - An invariant is enforced by the store where the store can.
+- A stored shape allows only what can exist in life. Where the fields and the limits together allow more, the
+  code refuses the rest, or the owner has decided that it may stand.
 - No silent loss: a destructive step needs an explicit decision.
 - A filter on a new column and the migration that fills that column are one unit and are checked together,
   even when they are separate commits.
@@ -77,6 +79,10 @@ else in it is this inspector's.
 - Who would see or be able to do less after the update, and the decision on each such case.
 - The order of schema and code at deployment, and whether old code survives the new schema.
 - The way back.
+- For every new or changed relation: the combinations its fields and limits allow, written out by kind and not
+  only by number ("two" says nothing of which two). One that cannot exist in life, or that people would call
+  wrong at once, and that nothing refuses, is a question to the owner. A plan that is silent about it is not a
+  decision. Also: which later edit of a field can turn an allowed combination into a refused one.
 - The test that builds the old shape.
 - Volumes, locks and duration on large tables.
 - On the device: the update path, and data not yet sent.
@@ -90,7 +96,7 @@ else in it is this inspector's.
 - The reverse migration.
 - The migration test: present, and honest (old shape built by raw inserts, read through the real path).
 - The filter and the migration that feeds it, together.
-- Constraints added or missing.
+- Constraints added or missing, the combinations of a relation named under "At a plan" among them.
 - Any destructive operation.
 - The cost of new queries on real volumes.
 - On the device: the version bump, the migration and its test, no destructive fallback.
