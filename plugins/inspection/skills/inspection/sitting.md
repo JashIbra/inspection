@@ -191,6 +191,9 @@ stamp.
   again and record the first stamp as dropped.
 - A stamp of the inspector of design that approves a subject with sibling screens and carries no table of
   the actions goes back to that inspector for the table.
+- The stamp of the inspector of design accounts for every frame of the brief, the frames of loading, empty and
+  failed states included: opened, or not opened and why. A frame that is in neither list sends the stamp back,
+  and so does an approval while a frame of a changed screen was left unopened.
 - A stamp of the inspector of design on a subject with mockups that names no frame by its id under
   "Checked" was given on words about the mockup: it goes back to that inspector with the links. So does a
   stamp that judged a frame by a picture while a link was given, or while the brief did not say that the

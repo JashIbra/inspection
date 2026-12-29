@@ -182,4 +182,6 @@ Then, on the code the change writes:
 - a rendering defect is shown on a path that runs often;
 - a design source exists and the screen was planned or built without it, or differs from its frame in an
   element, a state, a mark, a text or a value with no decision recorded;
+- a frame of a screen the subject touches was not opened, in any of its states: the inspector opens it, or names
+  it with the reason and does not approve;
 - a condition marked "Blocks" for this inspector in `code-principles.md` is met.
