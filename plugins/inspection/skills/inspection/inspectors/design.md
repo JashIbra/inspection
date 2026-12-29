@@ -110,6 +110,10 @@ Then the rest:
   stands there when the content under it is empty, one row long or longer than the screen. The stamp carries
   this list under "Checked", and the plan answers each line. A movement the frame implies and the plan
   leaves to the coder is a blocking finding.
+- What the product claims about the person ("read", "seen", "done", "new", a count, a mark that goes out) is true
+  of what the person did. For each such mark: which act sets it, and does the act prove the claim? It is tried with
+  far more records than fit on one screen, and with a person who leaves after the first. That the product already
+  does it so is no answer. A mark that states what did not happen is a blocking finding.
 - Themes, directions, sizes and inputs the screen must hold in, and how each will be checked. For a form:
   the order of its fields, and what the keyboard's action key does on the last one.
 - Where the state lives and how it reaches the interface.

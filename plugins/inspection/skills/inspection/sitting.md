@@ -77,6 +77,13 @@ Each brief holds:
   mockup;
 - the form of the stamp with the rules under it: section 4 of this file, pasted or given by its path.
 
+**What counts as the user's decision.** Before the briefs go out, the chair finds the user's own words behind every
+rule of the subject that is marked as decided by them, and lists those rules in the brief with the words. A heading
+"decided by the user" proves nothing: a session writes its own choices, and habits copied from the present code,
+under it too. Whatever has no words behind it is a choice like any other; the brief says so for the rest of the
+subject as a whole, the inspectors judge it, and the chair asks the user about it. An inspector takes nothing as
+exempt that the brief does not list.
+
 Do not put your own opinion of the subject in a brief. An inspector who is handed a conclusion tends to return
 it confirmed.
 
