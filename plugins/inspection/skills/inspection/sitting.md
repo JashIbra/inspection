@@ -103,6 +103,10 @@ Siblings compared:
   <the things of the same kind that were opened, one line each. The inspector of design gives here the
    table of each action: rows are the steps of the action, columns the screens, each cell a few words and
    the place in the code, or "none". "No siblings" when the subject has none>
+Mechanisms:
+  <the inspector of architecture only: every mechanism of the subject (code-principles.md, rule one, step 1), one
+   line each: how the subject does it | how the project does it, with places and the library or shared part |
+   same, different with the written reason, or a finding. "searched, none" where the project has no other>
 Blocking findings:
   1. <where: path:line, or the step of the plan>
      Rule: <id from the rulebook, or the line of the duties file>
@@ -198,6 +202,8 @@ stamp.
   again and record the first stamp as dropped.
 - A stamp of the inspector of design that approves a subject with sibling screens and carries no table of
   the actions goes back to that inspector for the table.
+- A stamp of the inspector of architecture without the list "Mechanisms", or with a mechanism of the subject left
+  out of it, goes back to that inspector for the list. The chair reads the change for mechanisms itself.
 - The stamp of the inspector of design accounts for every frame of the brief, the frames of loading, empty and
   failed states included: opened, or not opened and why. A frame that is in neither list sends the stamp back,
   and so does an approval while a frame of a changed screen was left unopened.

@@ -133,6 +133,9 @@ with corrections" when it is still small enough to grow into the shape.
 - For every new piece: where it lives, and why there under the rulebook.
 - For every new type, method or layer: which existing one already answers the same question. A plan that adds
   a second answer must say why the first cannot be extended.
+- For every mechanism the plan needs (rule one, step 1): the feature of the project that already has it and is
+  taken as the sample, named in the plan. A plan that is silent about how a mechanism is built, while the project
+  has a way, is refused for the omission.
 - New dependency edges, checked against the allowed directions.
 - Every change to a contract with separately released code, and what happens to consumers already released.
 - Names of new concepts, checked against the product's vocabulary.
@@ -172,5 +175,7 @@ replace the check of each new dependency, and the reverse.
 - a contract with live consumers breaks and nothing says what happens to them;
 - the change adds a member to a closed set, and a place that chooses by the set gives it an empty or a
   wrong result;
-- a new pattern appears beside an existing one for the same job, and the owner has not decided on it;
+- a new pattern appears beside an existing one for the same job, and the owner has not decided on it. A mechanism
+  written by hand, where other features use a library or a shared part for it, is such a pattern. That one older
+  place also does it by hand is no permission: the ways are counted, and the finding names both;
 - a condition marked "Blocks" for this inspector in `code-principles.md` is met.

@@ -31,6 +31,11 @@ How to do it:
 1. **Name the kind** of each thing the change adds or alters: what job it does (a form that edits a record, a
    list with a search, a confirmation before a deletion, a check of input, a calculation, a mapping, an entry
    point for one kind of request).
+   Name every **mechanism** the change builds or a plan calls for as well: machinery that is not about this
+   feature at all (loading a list part by part, a retry, a cache, a queue, a timer, a search that waits for
+   typing, a sync). For each one search how the project already does that job in other features, and with which
+   library or shared part: the dependencies in the build files and the shared folders are read for it. The list
+   goes into the stamp whole, one line for each mechanism; "searched, none" is an answer, silence is not.
 2. **Find its siblings**: the things that do the same job for another role, another kind of record or another
    screen. Search for the other users of the same shared component or base type; for the same label, title or
    resource text; for the same verb in names (edit, save, submit, delete, invite); for the other callers of
