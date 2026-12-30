@@ -62,6 +62,11 @@ where the launcher allows it. If this session cannot launch agents at all, take 
 turn yourself: read its agent file, its rulebook and its duties, write its stamp before you open the next
 one's files, and say in the report that one reader held every seat.
 
+Every brief begins with the order to read the agent file anew from the disk, by its absolute path, and to go by it where it
+differs from what the inspector was started with: a session that was open before the file was improved still starts the old
+one. In a linked worktree the agent files, the charter and the rulebooks are taken from the main checkout when git ignores
+them, since a worktree holds only the copy made with it.
+
 The inspector of design opens the mockup itself, so it needs the tools the charter names under "Design
 source". An agent file written or changed during this session may take effect only in a new one: before
 the launch, see that the agent this session offers really lists those tools. If it does not, launch a general
@@ -135,15 +140,20 @@ Defects seen nearby:
   1. <where: path:line> — <who does what, and what harm comes of it to whom>
 For another inspector:
   <one line each: something seen outside this mandate, and whose it is>
+Taken on trust:
+  <every fact or decision of others that a conclusion rests on and that was assumed, not seen. "Nothing", or no stamp:
+   the request goes in its place>
 Not covered:
-  <what could not be checked, and why>
+  <what was not looked at, and why; no conclusion is drawn about it>
 ```
 
 **The whole picture comes before the stamp.** Every inspector reads what the work had to do, then the code, and then asks
 itself whether it has everything its verdict rests on. What is missing it looks for itself first. What it cannot find, and
 without which the verdict could be wrong, it asks for: it returns the request below in place of the stamp, everything in
-one request, and does not go on. It neither guesses nor approves with a hole. What would not change the verdict is no
-reason for a request; it is a line under "Not covered". The inspector of design asks in this way for the link to the frame
+one request, and does not go on. It neither guesses nor approves with a hole. The sign is a gap
+it fills from its own head ("probably meant so"): a fact or a decision of others is seen or asked for, however small it
+looks. Judging what was seen is its own work and is never asked about. What was not looked at, and nothing is concluded
+about, is a line under "Not covered". The inspector of design asks in this way for the link to the frame
 of every screen that has none, and for the design tool when it does not open (its duties file, "At a plan").
 
 ```
@@ -239,8 +249,9 @@ stamp.
   words go into the brief, with the pictures the user points to, and the inspector judges by the pictures. In a run with
   nobody to ask, the request goes into the report, and the sitting ends without that stamp and without the verdict
   "passed".
-- A request for something that would not change the verdict, or that lies in the places the brief named, goes back with
-  that said.
+- A request goes back only when the answer lies in the places the brief named, or when it asks the chair to judge what the
+  inspector has seen itself.
+- A stamp with a line under "Taken on trust", or without that field, goes back and counts as no stamp.
 - An approval that names under "Not covered" something its verdict rests on goes back: the inspector finds it or asks.
 - Where two inspectors report one defect, keep it with the one whose mandate it falls under, by the borders
   written in the charter. If an adopted rule of either makes it blocking, it blocks.

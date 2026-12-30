@@ -17,6 +17,9 @@ This skill keeps no files of its own. Everything it needs is shared with the ski
 by a path, start from the directory this file was loaded from. If the folder `inspection` is not there, the
 skills were installed incompletely: say so, name the missing folder, and stop.
 
+Read these files from the disk now, at every sitting, also when an earlier copy stands in this conversation: they are
+improved between sittings, and the earlier copy may be old.
+
 1. Read `common.md` in that folder: who the chair is, the inspectors, what lives where, and the rules that
    hold at every sitting.
 2. Do what its section "The founding comes first" says. In a project where the inspection is complete this
