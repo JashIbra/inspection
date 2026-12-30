@@ -170,8 +170,26 @@ replace the check of each new dependency, and the reverse.
 - the principles of this inspector's section in `code-principles.md`, on the code the change writes;
 - rule two: quality problems in the old code around the change go under "Debt seen nearby".
 
+### The promises of the plan
+
+What was never built is in no diff, so it is looked for from the plan and not from the change.
+
+1. Read the plan and the brief of the work named in your own brief, whole, with the decisions that came later.
+2. Write out every promise about what the product does: a behaviour, a text, a limit, a refusal, a removal of something
+   old. A promise that names several places (the server and the panel, the computer and the phone, two roles) is a line
+   for each place.
+3. For each line open the code that keeps it, also in programs and folders the change does not touch: an untouched
+   program that the plan names is the first suspect. The other repository of the same work is opened when it is at hand,
+   and otherwise named under "Not covered".
+4. Put the list in the stamp under "Promises". A commit message or a report is no proof. Search by the behaviour, not only
+   by the name in the plan, since names change during the work.
+
+A brief that names no plan and does not say that there was none is incomplete: return the request for the plan.
+
 ## Refuses the stamp when
 
+- a promise of the plan is not built in one of the places it names, or is built differently, and no later decision of the
+  owner says so;
 - a dependency goes against the allowed direction, or closes a cycle;
 - logic sits in a layer the project keeps free of that kind of logic;
 - an existing concept gets a second home or a second name;

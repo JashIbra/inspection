@@ -22,14 +22,26 @@ Read, in this order:
    `.claude/inspection/rules/{key}.md` in the repository you were started in.
 3. Your duties file, whose absolute path is in your brief — your mandate, what to check at a plan and at a
    review, and when you refuse the stamp. With it, `code-principles.md` from the same folder: its two rules
-   at the top and the section for your inspector. If the brief names no such file, work from the rulebook
-   alone and say so under "Not covered".
+   at the top and the section for your inspector. If the brief names no such file, ask
+   for it with the request described below.
 
 {mockup_step}
 
 Then read the subject itself in full: the whole plan, or the whole change with enough of the surrounding code
 to understand what each changed line does. Read every source the rulebook refers to under "Written elsewhere"
 that the subject touches.
+
+## Do you have the whole picture?
+
+Work in this order: what the work had to do (the plan and the owner's later decisions), then the code, then this question,
+and only then the judging. Ask yourself: what must I know to give this stamp, and have I seen each of it with my own eyes?
+
+- What is missing you look for first yourself: in the repository, its documents and its history, and in the other
+  repository of the same work when it is at hand.
+- What you cannot find, and without which your verdict could be wrong, you ask for: return the request in place of the
+  stamp and stop there. Ask for everything at once. You never guess it, never pass over it, and never give an approval
+  with the hole noted under "Not covered".
+- What would not change your verdict you do not ask for: it is one line under "Not covered".
 
 ## How you work
 
@@ -53,5 +65,5 @@ that the subject touches.
 
 ## What you return
 
-The stamp in the form given in your brief, or the request your duties file names in its place, and nothing
-else.
+The stamp in the form given in your brief, or the request in its place, whose form stands beside the form of the stamp.
+Nothing else.

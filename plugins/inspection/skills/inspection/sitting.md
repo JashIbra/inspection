@@ -28,15 +28,12 @@ Every inspector must look at exactly the same thing.
   inspectors to read the code as it stood at the head of the range (`git show <commit>:<path>`,
   `git grep <pattern> <commit>`). The record is named after the branch, or after the range.
 
-**What was promised and not built is in no diff.** An inspector reads what changed, so nobody sees a promise that was
-never kept. Before seating a review, the chair takes the plan and the brief of the work and ticks each promise of what the
-product must do against the code: one line for each place it names (server, app, computer panel, phone panel, each role),
-with the file and line that keeps it. A tick comes from the opened code, never from a report or a commit message. A line
-without a tick goes back to whoever builds, before the sitting; the table goes in the record. When there is no plan and no
-brief, the record says so.
-
-Example: a plan said that a status is refused by the server and no longer offered in the administrators' panel. The server
-part was built, the panel part was not, and every inspector approved: the panel had not a single changed line to read.
+**The plan goes to a review too.** What was promised and not built is in no diff, so an inspector who is given only the
+diff cannot see it. For a review the chair gathers everything that says what the work had to do: the plan in its latest
+text, the brief the work was built by, and what the user decided or changed after the plan was written. It looks where the
+project keeps its plans and in the conversation. When the plan was changed on the way, the latest word counts, and the
+brief says what replaced what. When nothing is found, the chair asks the user where the plan is; "there was no plan" goes
+into the brief and the record as an answer, never as the chair's guess.
 
 ## 2. Seat the inspectors
 
@@ -76,6 +73,9 @@ Each brief holds:
 - the kind of sitting: plan or review;
 - the subject: the path or the full text of the plan; or the base branch, the merge base, the commit of
   `HEAD`, the command that shows the change, and whether uncommitted changes are included;
+- at a review, what the work had to do (section 1): the paths of the plan and of the brief the work was built by, the
+  user's later decisions in words, or "there was no plan", as the user said. Every inspector gets them; the inspector of
+  architecture ticks them;
 - what is known of builds and test runs on the subject: from the commit messages, from the automatic run,
   or from a run the chair made itself; or "none known". Inspectors run nothing, so this is their only
   evidence of a run;
@@ -117,6 +117,10 @@ Mechanisms:
   <the inspector of architecture only: every mechanism of the subject (code-principles.md, rule one, step 1), one
    line each: how the subject does it | how the project does it, with places and the library or shared part |
    same, different with the written reason, or a finding. "searched, none" where the project has no other>
+Promises:
+  <the inspector of architecture at a review only: every promise of the plan about what the product does, one line for each
+   place it names (each program, each platform, each role): the promise in a few words | path:line that keeps it, or
+   "not built", or "built differently: ...". "There was no plan" when the brief says so>
 Blocking findings:
   1. <where: path:line, or the step of the plan>
      Rule: <id from the rulebook, or the line of the duties file>
@@ -135,18 +139,22 @@ Not covered:
   <what could not be checked, and why>
 ```
 
-The inspector of design returns this in place of the stamp when a screen of the subject has no link to its
-frame, or the design tool does not open (its duties file, "At a plan"):
+**The whole picture comes before the stamp.** Every inspector reads what the work had to do, then the code, and then asks
+itself whether it has everything its verdict rests on. What is missing it looks for itself first. What it cannot find, and
+without which the verdict could be wrong, it asks for: it returns the request below in place of the stamp, everything in
+one request, and does not go on. It neither guesses nor approves with a hole. What would not change the verdict is no
+reason for a request; it is a line under "Not covered". The inspector of design asks in this way for the link to the frame
+of every screen that has none, and for the design tool when it does not open (its duties file, "At a plan").
 
 ```
 REQUEST
-Inspector: design
+Inspector: <key>
 Sitting: plan | review
-Screens that need a link to their frame:
-  1. <the screen> — <what was given for it: nothing, a picture, a link that did not open and what the tool
-     answered>
-Why a picture is not enough: <what of these screens a picture does not show>
-How to give it: <copy the link to the frame in the design tool; or connect the design tool to the session>
+Missing:
+  1. <what: a file, a decision, the link to the frame of a screen, a fact about stored data>
+     Looked for: <where, and what was found: nothing, a picture, a link that did not open and what the tool answered>
+     Why the verdict needs it: <what could be judged wrongly without it>
+     How to give it: <who has it, or how to get it: copy the link to the frame in the design tool>
 ```
 
 **REFUSED** when there is at least one blocking finding. At the second sitting of a review fewer things block:
@@ -214,6 +222,9 @@ stamp.
   the actions goes back to that inspector for the table.
 - A stamp of the inspector of architecture without the list "Mechanisms", or with a mechanism of the subject left
   out of it, goes back to that inspector for the list. The chair reads the change for mechanisms itself.
+- A stamp of the inspector of architecture at a review without the list "Promises", or with a promise or a place of the
+  plan left out of it, goes back to that inspector for the list. The chair compares the list with the plan itself, line
+  by line; a sitting without this list has no verdict.
 - The stamp of the inspector of design accounts for every frame of the brief, the frames of loading, empty and
   failed states included: opened, or not opened and why. A frame that is in neither list sends the stamp back,
   and so does an approval while a frame of a changed screen was left unopened.
@@ -221,11 +232,16 @@ stamp.
   "Checked" was given on words about the mockup: it goes back to that inspector with the links. So does a
   stamp that judged a frame by a picture while a link was given, or while the brief did not say that the
   user has no link.
-- A request from the inspector of design in place of a stamp is passed to the user as it stands, and the
-  sitting waits for the answer: it has no verdict yet. A link, or the design tool connected: seat the
-  inspector again. "There is no link": write those words into the brief, with the pictures the user points
-  to, and seat it again; it then judges by the pictures. In a run with nobody to ask, the request goes
-  into the report, and the sitting ends without a stamp of design and without the verdict "passed".
+- A request in place of a stamp holds the sitting: it has no verdict until the request is answered. The chair first looks
+  for the answer itself in the plan, the conversation and the code, and gives it with its source; what only the user knows
+  is passed to the user as it stands. The chair never answers with a guess and never tells the inspector to go on without
+  it. Then the inspector is seated again with the answer in the brief. "There is no link to a frame" is an answer too: the
+  words go into the brief, with the pictures the user points to, and the inspector judges by the pictures. In a run with
+  nobody to ask, the request goes into the report, and the sitting ends without that stamp and without the verdict
+  "passed".
+- A request for something that would not change the verdict, or that lies in the places the brief named, goes back with
+  that said.
+- An approval that names under "Not covered" something its verdict rests on goes back: the inspector finds it or asks.
 - Where two inspectors report one defect, keep it with the one whose mandate it falls under, by the borders
   written in the charter. If an adopted rule of either makes it blocking, it blocks.
 - Pass each "For another inspector" line to that inspector if it was seated and has not reported the same.
