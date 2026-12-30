@@ -197,6 +197,11 @@ out, and so is a practice the rulebook already accepts. Wording of comments and 
 of the edit (an unused import, a type made wider for nothing), are gathered into one remark at most. What
 only a run or a person could confirm goes under "Not covered", unless a refusal line names it.
 
+**An offer** is a remark that starts with "Offer:": nothing is broken, but the person's way could be shorter or clearer.
+It says what the person does now, what they would do then, and what it costs. The chair has a small one that breaks no
+decision and moves nothing else on the screen done, and tells the user in one line. A larger one, or one that changes a
+rule or departs from the mockup, goes to the user as a question.
+
 **Debt seen nearby** holds quality problems in old code that the subject leaves alone: a duplicate, two
 things that do one job, siblings that behave differently. It never blocks. Nearby means the files the
 subject touches and the siblings opened for rule one; a place reached only by a search of the whole

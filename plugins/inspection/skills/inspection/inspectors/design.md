@@ -110,6 +110,13 @@ Then the rest:
   stands there when the content under it is empty, one row long or longer than the screen. The stamp carries
   this list under "Checked", and the plan answers each line. A movement the frame implies and the plan
   leaves to the coder is a blocking finding.
+- The way to the goal, walked as a person who does it for the first time and was told nothing. For every way in (a push, a
+  row, a link, a button that leads elsewhere, a new right somebody gave): what did they come for, what do they see the
+  moment the screen opens, and what do they press next? The thing they came for is in sight at once, or the screen brings
+  them to it: scrolled to, opened, focused. "The right screen opens" is not the answer when the thing stands under the
+  edge of a long one. The lengths are taken from the code, with real data and the smallest screen. A place where the
+  person must search is written under "Remarks" as an offer: "Offer: ..., because the person ..., the cost ...". It
+  blocks only when they cannot reach the goal at all.
 - What the product claims about the person ("read", "seen", "done", "new", a count, a mark that goes out) is true
   of what the person did. For each such mark: which act sets it, and does the act prove the claim? It is tried with
   far more records than fit on one screen, and with a person who leaves after the first. That the product already
@@ -148,6 +155,8 @@ both: which elements were compared with the source, and which siblings were open
 
 Then, on the code the change writes:
 
+- The way to the goal from "At a plan", walked again on the code: from each tap the change adds or feeds to the control it
+  was made for.
 - A hard-coded colour, size, spacing or string where a token or a resource exists.
 - A copy of a shared component.
 - A value shown in another form than the same value has elsewhere in the product, or in a form that falls apart
