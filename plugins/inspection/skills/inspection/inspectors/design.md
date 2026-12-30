@@ -166,6 +166,11 @@ Then, on the code the change writes:
 - A refresh the person did not ask for (a signal, news, a return to the app) that takes from them what they are in
   the middle of: their place in a list, the row they read, what they typed, selected or opened. Walk it with the
   person at the start, in the middle and at the far end of long content.
+- A way in from outside (a push, a banner, a reminder, a widget, a link) that meets a person in the middle of long work: a
+  recording, a reading, an exam, a call, a long form. One accidental tap must not cost them that work. For every way in that
+  the change adds, alters or feeds, walk the tap with the work on top and with it lying under another screen: is it still
+  there, still running, nothing lost? That the person tapped is no consent to lose it, and the project already doing so
+  is no answer. Several ways in that answer this differently are a finding too.
 - The corner cases of movement from "At a plan", walked again on the code: at every position between two
   resting ones, is what is seen right? Renders of the resting positions do not show it. Proof is a series of
   renders in small steps, or a test that checks each step. Code that guesses from offsets which part is
@@ -197,6 +202,7 @@ Then, on the code the change writes:
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
 - a refresh nobody asked for moves the person from their place or loses what they entered or opened;
+- a tap on something that came from outside ends, interrupts or loses long work the person is in the middle of;
 - a design source exists and the screen was planned or built without it, or differs from its frame in an
   element, a state, a mark, a text or a value with no decision recorded;
 - a frame of a screen the subject touches was not opened, in any of its states: the inspector opens it, or names
