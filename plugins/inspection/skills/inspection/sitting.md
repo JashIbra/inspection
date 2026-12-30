@@ -28,6 +28,16 @@ Every inspector must look at exactly the same thing.
   inspectors to read the code as it stood at the head of the range (`git show <commit>:<path>`,
   `git grep <pattern> <commit>`). The record is named after the branch, or after the range.
 
+**What was promised and not built is in no diff.** An inspector reads what changed, so nobody sees a promise that was
+never kept. Before seating a review, the chair takes the plan and the brief of the work and ticks each promise of what the
+product must do against the code: one line for each place it names (server, app, computer panel, phone panel, each role),
+with the file and line that keeps it. A tick comes from the opened code, never from a report or a commit message. A line
+without a tick goes back to whoever builds, before the sitting; the table goes in the record. When there is no plan and no
+brief, the record says so.
+
+Example: a plan said that a status is refused by the server and no longer offered in the administrators' panel. The server
+part was built, the panel part was not, and every inspector approved: the panel had not a single changed line to read.
+
 ## 2. Seat the inspectors
 
 Read the charter. Seat the inspector of security always. Seat each other inspector when the charter has it
