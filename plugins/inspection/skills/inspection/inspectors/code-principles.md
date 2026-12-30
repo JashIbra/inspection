@@ -149,7 +149,12 @@ that repeats the line below it; a comment the change made false; code switched o
 history, authorship or a ticket number that version control already holds; an apology for code that could
 have been fixed.
 
-- Blocks: a comment the change made false, because the next reader acts on it.
+A limit, a size, a pause or a cap that cuts something off carries its reason: what it protects from, and what
+the person gets when it is reached. A comment that only says what the number does is not the reason.
+
+- Blocks: a comment the change made false, because the next reader acts on it. A limit the change adds that
+  drops, cuts or delays something a person sees, with no reason at the place: nobody can later tell a decision
+  from an oversight, and writing the reason is what makes the author look at the far side of the limit.
 - Whether comments are wanted at all, the form of API documentation and the form of debt notes are the
   project's.
 

@@ -136,6 +136,9 @@ with corrections" when it is still small enough to grow into the shape.
 - For every mechanism the plan needs (rule one, step 1): the feature of the project that already has it and is
   taken as the sample, named in the plan. A plan that is silent about how a mechanism is built, while the project
   has a way, is refused for the omission.
+- Every list of records the subject shows, returns or stores: `paged-lists.md`, beside this file, is read. Whether
+  the list needs parts is asked even when nobody mentioned it, and the way is proposed; for a list in parts its ten
+  lines are answered.
 - New dependency edges, checked against the allowed directions.
 - Every change to a contract with separately released code, and what happens to consumers already released.
 - Names of new concepts, checked against the product's vocabulary.
@@ -178,4 +181,5 @@ replace the check of each new dependency, and the reverse.
 - a new pattern appears beside an existing one for the same job, and the owner has not decided on it. A mechanism
   written by hand, where other features use a library or a shared part for it, is such a pattern. That one older
   place also does it by hand is no permission: the ways are counted, and the finding names both;
-- a condition marked "Blocks" for this inspector in `code-principles.md` is met.
+- a condition marked "Blocks" for this inspector in `code-principles.md`, or in `paged-lists.md` when the subject
+  has a list of records, is met.

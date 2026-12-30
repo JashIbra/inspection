@@ -154,6 +154,9 @@ Then, on the code the change writes:
   on real data, though the frame draws it so. The plan or a specification having said it is no excuse: they may
   have copied the sample.
 - A state with no rendering.
+- A refresh the person did not ask for (a signal, news, a return to the app) that takes from them what they are in
+  the middle of: their place in a list, the row they read, what they typed, selected or opened. Walk it with the
+  person at the start, in the middle and at the far end of long content.
 - The corner cases of movement from "At a plan", walked again on the code: at every position between two
   resting ones, is what is seen right? Renders of the resting positions do not show it. Proof is a series of
   renders in small steps, or a test that checks each step. Code that guesses from offsets which part is
@@ -184,6 +187,7 @@ Then, on the code the change writes:
 - a state the screen can reach has no rendering;
 - the screen is broken in a supported theme, direction, size or input;
 - a rendering defect is shown on a path that runs often;
+- a refresh nobody asked for moves the person from their place or loses what they entered or opened;
 - a design source exists and the screen was planned or built without it, or differs from its frame in an
   element, a state, a mark, a text or a value with no decision recorded;
 - a frame of a screen the subject touches was not opened, in any of its states: the inspector opens it, or names

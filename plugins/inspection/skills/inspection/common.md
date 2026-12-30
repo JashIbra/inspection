@@ -42,6 +42,8 @@ In this skill, the same for every project:
   to recognise in code. Not a list of what to look for.
 - `inspectors/architecture-shapes.md` — the known shapes of architecture for a server, a web front end and
   an app, which the inspector of architecture recognises, proposes and grades by.
+- `inspectors/paged-lists.md` — how to tell that a list needs to be loaded in parts, by number or by bookmark,
+  and the ten events the inspector of architecture walks through for each such list.
 - `inspectors/<key>.md` — the standing duties of each inspector: its mandate, what to find out about a
   project, the yardstick of sound practice, what to check at a plan and at a review, when it refuses the
   stamp.
