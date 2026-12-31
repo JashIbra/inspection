@@ -146,6 +146,11 @@ with corrections" when it is still small enough to grow into the shape.
 - When a fact gets a new source (a count, a status, a balance): every place that shows the fact is listed, on every
   screen and for every role, with the source each one reads after the change. A place left on the old source is a
   finding, even when the plan does not touch its screen: a person sees two different answers to one question.
+- When something is left out or removed because another part already does it (another program, a job, the person's own
+  device): that claim is proved, not believed. List every kind of thing it covers and every action that leads there, a
+  second pass through the same state included, and follow each to its end in the code of the part relied on. The table
+  kind or action → what the other part does with it stands in the stamp. A comment, a document or a name that says so is
+  no proof. A kind or an action that falls through is a finding, old code included: after the change nobody does the job.
 - Whether a simpler design does the same.
 - For every rule, condition, mapping or check the plan introduces: its siblings, found by rule one of
   `code-principles.md`, and where the one home of that logic will be.
@@ -199,6 +204,7 @@ A brief that names no plan and does not say that there was none is incomplete: r
 - a contract with live consumers breaks and nothing says what happens to them;
 - the change adds a member to a closed set, and a place that chooses by the set gives it an empty or a
   wrong result;
+- something is left out or removed because another part does it, and for one kind or one action that part does not;
 - a new pattern appears beside an existing one for the same job, and the owner has not decided on it. A mechanism
   written by hand, where other features use a library or a shared part for it, is such a pattern. That one older
   place also does it by hand is no permission: the ways are counted, and the finding names both;

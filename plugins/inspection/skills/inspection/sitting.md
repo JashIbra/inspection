@@ -39,10 +39,11 @@ into the brief and the record as an answer, never as the chair's guess.
 
 Read the charter. Seat the inspector of security always. Seat each other inspector when the charter has it
 for the part the subject touches and the "At a sitting" line of its "Sits when" holds for this subject. When
-in doubt, seat. A subject outside every part the charter names gets the inspectors of architecture and of
-security, and the report tells the user that the charter does not cover it. For every inspector the project
-has that you leave out, write one line why; that line goes in the record, so that an absent stamp is a
-stated decision and not a silence.
+in doubt, seat. A removal is a change like any other, also one the user decided: what the removed code did is
+now left to somebody else, and the inspector of architecture checks to whom. A subject outside every part the
+charter names gets the inspectors of architecture and of security, and the report tells the user that the
+charter does not cover it. For every inspector the project has that you leave out, write one line why; that
+line goes in the record, so that an absent stamp is a stated decision and not a silence.
 
 **The mockups come before the seats.** When the subject has screens, gather the link to the mockup of each
 one from the plan, the task and the user's words. For a screen that has none, ask the user before anybody
