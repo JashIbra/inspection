@@ -143,6 +143,9 @@ with corrections" when it is still small enough to grow into the shape.
 - Every change to a contract with separately released code, and what happens to consumers already released.
 - Names of new concepts, checked against the product's vocabulary.
 - What is removed when the new thing replaces an old one, so that two ways of doing one job are not left.
+- When a fact gets a new source (a count, a status, a balance): every place that shows the fact is listed, on every
+  screen and for every role, with the source each one reads after the change. A place left on the old source is a
+  finding, even when the plan does not touch its screen: a person sees two different answers to one question.
 - Whether a simpler design does the same.
 - For every rule, condition, mapping or check the plan introduces: its siblings, found by rule one of
   `code-principles.md`, and where the one home of that logic will be.

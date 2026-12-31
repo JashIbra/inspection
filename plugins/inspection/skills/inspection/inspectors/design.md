@@ -98,6 +98,8 @@ Then the plan is set beside the frame, element by element:
   with the largest and the smallest value the data can hold: "120 min" reads well, "1992 min" does not. A plan that
   copies the form of a sample while the product has a formatter for the value is a blocking finding, even when
   the plan matches the frame to the letter.
+- A surface the subject touches is measured whole, from its outer edge inwards: its width and corners, the header with
+  its paddings, the rows, the foot. A part that "was already there" is measured with the rest.
 - "Checked" lists the frames that were opened, one line each: the id of the frame and what was compared in
   it. These lines come on top of the usual count.
 
