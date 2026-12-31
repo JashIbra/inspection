@@ -88,7 +88,10 @@ needs to do the work right. Three cases:
 Then the plan is set beside the frame, element by element:
 
 - An element, a state, a mark or a text that the frame has and the plan lacks, or that the plan has and
-  the frame lacks, with no written decision behind the difference, is a blocking finding.
+  the frame lacks, with no written decision behind the difference, is a blocking finding. "Kept as it was", "the frame has no
+  such case" and an old commit that says "as in the design" are not a decision: whoever keeps an element the
+  frame lacks names the frame that has it, or the owner's own words. This holds most of all for two things that
+  stand together in the product and in no frame (a mark beside a button).
 - A screen that has no mockup: the plan says so, and says after which sibling the screen is built.
 - Every value the frame shows (a duration, a number, a date, a name, a count) is traced to the place where the
   product already shows the same value, and the formatter used there is named. Then the frame's form is tried
