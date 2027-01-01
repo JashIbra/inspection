@@ -119,6 +119,10 @@ yardstick applies as it stands: a change of behaviour still comes with a test th
 - For each changed behaviour, find its test. Break the code in your head (invert the condition, drop the line,
   return early) and ask whether the test would fail.
 - Assertions on outcomes, not on the fact that a method was called.
+- **Follow every new value to the person.** For each field, event or message the change receives or stores, find the place
+  that shows it or decides by it. No such place: the feature is unfinished, whatever the tests say. A place found: one
+  test goes the whole way, from the value arriving to what the person sees change on a screen that is already open. A test
+  that stops at the store passes while the screen never changes, and reopening the screen hides the defect.
 - The list of corner cases against the tests.
 - Determinism of every new test.
 - Tests removed, weakened, skipped or loosened in the diff.
