@@ -141,6 +141,11 @@ with corrections" when it is still small enough to grow into the shape.
   lines are answered.
 - New dependency edges, checked against the allowed directions.
 - Every change to a contract with separately released code, and what happens to consumers already released.
+  For an answer that other programs read, a table stands in the stamp: each member that may now be empty, absent or of
+  another form → what the released consumer does with exactly that. Read the consumer's reading code at its released
+  version: does it demand the member, and what fails when it is missing, this one value or the whole answer? A writer
+  that leaves empty values out turns «empty» into «absent». «The consumer never shows this value» is no answer: a value
+  nobody shows can still be demanded. An existing member that stops being sent is the same change as a removed one.
 - Names of new concepts, checked against the product's vocabulary.
 - What is removed when the new thing replaces an old one, so that two ways of doing one job are not left.
 - When a fact gets a new source (a count, a status, a balance): every place that shows the fact is listed, on every
@@ -164,6 +169,9 @@ replace the check of each new dependency, and the reverse.
 - every new import or module dependency against the allowed graph;
 - logic placed in a layer the project keeps free of it;
 - a contract changed without the plan for existing consumers;
+- the table of the plan list for every changed answer, filled from the code: every source of each member is followed to
+  the case that gives nothing (no name, a deleted person, a role left out on purpose). A test that builds its own sample
+  of the answer on either side proves nothing about the two together;
 - code left dead by the change;
 - a new member of a closed set (a role, a kind, a status, a type of message): every place that chooses by
   that set is found by a search, the places the change did not touch included, and each is read for what
