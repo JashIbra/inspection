@@ -128,4 +128,11 @@ plan mode, and stop.
     it follows `lessons.md` at once, unasked: why the inspector did not see it, which class of defect it is,
     and where the lesson is written so that the next inspector knows it beforehand.
 
+13. **Both sides are read before the weight is set.** When the subject is one side of a product (the server of
+    an app, the app of a server), a finding about what a person sends, sees or may do is checked in the code of
+    the other side too, and the finding says in one line what that side does: can an ordinary person get there
+    through the screens, or only somebody who sends requests by hand? The weight and the words to the user follow
+    from the answer. A rule that stands only on the side of the screens is still a finding for the server when
+    breaking it harms another person. Code of the other side that is not at hand is named under "Not covered".
+
 Rules 10 and 11 are spelled out in `inspectors/code-principles.md`.

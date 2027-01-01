@@ -91,6 +91,9 @@ Each brief holds:
   screen it belongs to; "no mockup" for a screen that has none; and, only when the user has said so, "the
   user has no link" with the pictures to judge by. The chair hands over the links and does not retell the
   mockup;
+- when the product has another side in another repository (the app of a server, the server of an app): the
+  absolute path to its code on the branch of the same work, or on the branch it is released from, and the order
+  to go by rule 13 of `common.md`; "not at hand" when it is not on this machine;
 - the form of the stamp with the rules under it: section 4 of this file, pasted or given by its path.
 
 **What counts as the user's decision.** Before the briefs go out, the chair finds the user's own words behind every
