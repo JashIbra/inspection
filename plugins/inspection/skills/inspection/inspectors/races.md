@@ -90,6 +90,9 @@ Look for each class of defect:
 - starvation;
 - cancellation in each phase: starting, running, stopping;
 - a leak after stop: a scope, a job, a listener, a native handle or a timer that outlives its owner;
+- a leak through a library: what was handed to a library (a view, a callback, a screen) is taken back at the stop, one by
+  one, even after the library's own "stop" or "unbind". Name each thing handed over and the line that takes it back; the
+  library may keep its last run until the next one. "The insides of the library were not read" is no answer here;
 - wrong order, or state touched from the wrong thread;
 - check-then-act across two requests;
 - a retry that is not idempotent;
