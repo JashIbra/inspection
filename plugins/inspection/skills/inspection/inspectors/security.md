@@ -76,6 +76,11 @@ else in it is this inspector's.
 - Every new entry point and who may call it.
 - For each, the check of the caller against the particular object.
 - New data collected, where it is stored and where it could be logged.
+- **New audiences.** When people who did not meet before come to see each other, write a table: each kind of viewer against each
+  kind of person seen, and in the cells every personal thing shown (name, photo, voice, phone, children). "Allowed by the
+  check of access" is no answer. For each cell ask whether the person seen would expect this viewer, by the customs of the
+  people the product is for: sex, age, family ties after a separation, rank. A cell nobody has decided is a question to the
+  owner, never a silent yes.
 - New secrets and where they will live.
 - Trust boundaries the change crosses.
 - Abuse: what a hostile caller does with the new thing, and what stops them.
@@ -86,6 +91,7 @@ else in it is this inspector's.
 - Each new or changed entry point: authentication, authorisation, and the caller-against-object check.
 - Input handling on every new path.
 - Secrets and personal data in code, logs, errors and string conversions.
+- The table of new audiences (see "At a plan") against what each answer, message and push really carries.
 - Storage and transport of anything sensitive.
 - Debug paths and test back doors, and whether a release build can reach them.
 - Error messages that tell an attacker more than a user needs.
