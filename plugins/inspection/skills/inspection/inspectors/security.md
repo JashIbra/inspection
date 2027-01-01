@@ -92,6 +92,9 @@ else in it is this inspector's.
 - Input handling on every new path.
 - Secrets and personal data in code, logs, errors and string conversions.
 - The table of new audiences (see "At a plan") against what each answer, message and push really carries.
+- Every search, filter and sort: each field it matches on against what this caller is shown. A hidden value that can be searched for
+  is not hidden: type a guess, and the row that comes back confirms it. The same goes for the other fields that carry the hidden
+  value, such as an e-mail address made of the name.
 - Storage and transport of anything sensitive.
 - Debug paths and test back doors, and whether a release build can reach them.
 - Error messages that tell an attacker more than a user needs.
