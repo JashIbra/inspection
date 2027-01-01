@@ -190,6 +190,10 @@ Then, on the code the change writes:
   screen that was already there, on every kind of device the screen ships to.
 - Text drawn over content that moves under it (a pinned header, a floating bar), read at the moment when a row with text of its
   own stands exactly beneath: can both words still be told apart? One render at rest is not enough.
+- Text taken out of a longer one (an excerpt, a quote, one entry of a book or a translation), read as it stands alone, from
+  the real values and not from the sample: does it begin and end like a whole? A mark at its end that only leads on to the
+  next part (a comma, a colon, a dash), an opening quote without its pair, a note number. When the values form a closed
+  list, all of them are read, in every language.
 - An element that disappears or glares in another theme: a border equal to the background, a light fill, a
   fixed tint on an icon, an image without a background.
 - A layout that breaks in the other text direction, at a larger text scale or at another size.
