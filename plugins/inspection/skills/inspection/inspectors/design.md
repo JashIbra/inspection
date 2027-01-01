@@ -180,6 +180,16 @@ Then, on the code the change writes:
   resting ones, is what is seen right? Renders of the resting positions do not show it. Proof is a series of
   renders in small steps, or a test that checks each step. Code that guesses from offsets which part is
   above and swaps texts or shapes at a threshold is where such a movement breaks.
+- A box whose own children decide its width (a bubble, a card, a chip, a dialog), tried with the shortest text beside the
+  widest neighbour, and the other way round: a one-word message under a long line of its author, a long title over one
+  digit. A frame shows one length only, in which a wrong alignment cannot be seen. Each part is read for its own
+  alignment, not only the box for its common one. Proof is a render or a test of both lengths.
+- A part that sits at an edge of the screen (a field with its button, a bar, a footer, the last row of a list), read with
+  the system's own bars there and with the on-screen keyboard open: is it whole, and can it be pressed? A render made
+  without the system's bars proves nothing here. It is looked at also when the change only puts a new thing into a
+  screen that was already there, on every kind of device the screen ships to.
+- Text drawn over content that moves under it (a pinned header, a floating bar), read at the moment when a row with text of its
+  own stands exactly beneath: can both words still be told apart? One render at rest is not enough.
 - An element that disappears or glares in another theme: a border equal to the background, a light fill, a
   fixed tint on an icon, an image without a background.
 - A layout that breaks in the other text direction, at a larger text scale or at another size.
